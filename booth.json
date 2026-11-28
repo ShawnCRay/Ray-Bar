@@ -14,6 +14,11 @@
       "id": "7dx1uxmc",
       "text": "Mobile Old Fashioned kit $100",
       "visible": true
+    },
+    {
+      "id": "vffoicbb",
+      "text": "20% off with the purchase of any 3 items",
+      "visible": true
     }
   ],
   "payments": {
@@ -215,5 +220,5 @@
   ],
   "version": 1,
   "shows": [],
-  "updatedAt": "2026-11-26T01:39:14.395Z"
+  "updatedAt": "2026-11-28T21:29:51.511Z"
 }
