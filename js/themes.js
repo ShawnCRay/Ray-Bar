@@ -19,6 +19,7 @@
 
   /* Extra Google Fonts a theme needs. Loaded only when the theme is on. */
   var FONTS = {
+    wasteland: 'Yellowtail',
     atomic: 'Yellowtail',
     classic: 'Mountains+of+Christmas:wght@400;700'
   };
@@ -27,7 +28,8 @@
   var LIGHTS = {
     wasteland: {
       hook: 0.32, sag: 1.5, spacing: 1.9, bulb: 'c9', wire: 'wire', jitter: 16, scale: [1.1, 1.45],
-      colors: ['#ff3b2f', '#39e66b', '#ffb22e', '#4aa8ff'], dead: 0.13, flicker: 2
+      colors: ['#ff3b2f', '#39e66b', '#ffb22e', '#4aa8ff', '#9dff4a'], dead: 0.12, flicker: 2,
+      rad: 0.1, trinketEvery: 3
     },
     atomic: {
       hook: 0.3, sag: 1.5, spacing: 2.05, bulb: 'round', wire: 'tinsel', jitter: 5, scale: [1.3, 1.3],
@@ -118,34 +120,151 @@
       '<ellipse cx="0" cy="0" rx="3" ry="2.6" fill="' + shade + '"/></g>';
   }
 
+  /* ---------- Scavenged ornaments ---------- */
+
+  var CAP_PAINT = ['#c9a227', '#b8352a', '#3c6fa8', '#c9a227', '#7d8c3a'];
+  var GLASS_FADED = ['#b5584f', '#5f9690', '#c4a24c', '#8a77a8', '#a8b4b8'];
+
+  function capShape(cx, cy, r, color) {
+    var pts = '';
+    for (var i = 0; i < 32; i++) {
+      var ang = Math.PI * i / 16;
+      var rr = i % 2 ? r * 0.86 : r;
+      pts += (i ? ' ' : '') + n(cx + rr * Math.cos(ang)) + ',' + n(cy + rr * Math.sin(ang));
+    }
+    return '<polygon points="' + pts + '" fill="' + color + '"/>' +
+      '<circle cx="' + n(cx) + '" cy="' + n(cy) + '" r="' + n(r * 0.62) + '" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="' + n(r * 0.12) + '"/>' +
+      '<path d="M' + n(cx - r * 0.4) + ' ' + n(cy + r * 0.1) + ' l' + n(r * 0.5) + ' ' + n(-r * 0.3) + '" stroke="#e9e4d8" stroke-width="' + n(r * 0.1) + '" opacity=".6"/>';
+  }
+
+  function glassShape(cx, cy, r, color, chipped) {
+    return '<rect x="' + n(cx - r * 0.3) + '" y="' + n(cy - r * 1.22) + '" width="' + n(r * 0.6) + '" height="' + n(r * 0.34) + '" rx="' + n(r * 0.06) + '" fill="#8f826a"/>' +
+      '<circle cx="' + n(cx) + '" cy="' + n(cy) + '" r="' + n(r) + '" fill="' + color + '"/>' +
+      '<circle cx="' + n(cx + r * 0.15) + '" cy="' + n(cy + r * 0.2) + '" r="' + n(r * 0.8) + '" fill="rgba(0,0,0,.18)"/>' +
+      '<ellipse cx="' + n(cx - r * 0.38) + '" cy="' + n(cy - r * 0.35) + '" rx="' + n(r * 0.24) + '" ry="' + n(r * 0.16) + '" fill="#fff" opacity=".55"/>' +
+      (chipped ? '<path d="M' + n(cx + r * 0.55) + ' ' + n(cy - r * 0.75) + ' l' + n(r * 0.42) + ' ' + n(r * 0.3) + ' l' + n(-r * 0.2) + ' ' + n(r * 0.32) + ' Z" fill="#1a1714"/>' : '');
+  }
+
+  function canShape(cx, top, w, h) {
+    return '<rect x="' + n(cx - w / 2) + '" y="' + n(top) + '" width="' + n(w) + '" height="' + n(h) + '" rx="' + n(w * 0.08) + '" fill="#a9aca4"/>' +
+      '<rect x="' + n(cx - w / 2) + '" y="' + n(top + h * 0.28) + '" width="' + n(w) + '" height="' + n(h * 0.42) + '" fill="#b5452f"/>' +
+      '<rect x="' + n(cx - w / 2) + '" y="' + n(top + h * 0.4) + '" width="' + n(w) + '" height="' + n(h * 0.12) + '" fill="#e7dcc0" opacity=".85"/>' +
+      '<path d="M' + n(cx - w / 2) + ' ' + n(top + h * 0.1) + ' h' + n(w) + ' M' + n(cx - w / 2) + ' ' + n(top + h * 0.9) + ' h' + n(w) + '" stroke="rgba(0,0,0,.3)" stroke-width="' + n(w * 0.06) + '"/>' +
+      '<rect x="' + n(cx - w / 2) + '" y="' + n(top) + '" width="' + n(w * 0.22) + '" height="' + n(h) + '" fill="#fff" opacity=".18"/>';
+  }
+
+  function forkShape(cx, top, len) {
+    var w = len * 0.06;
+    return '<path d="M' + n(cx) + ' ' + n(top) + ' l' + n(len * 0.05) + ' ' + n(len * 0.55) + ' l' + n(len * 0.12) + ' ' + n(len * 0.12) + '" stroke="#c7cbc8" stroke-width="' + n(w * 1.6) + '" fill="none" stroke-linecap="round"/>' +
+      '<path d="M' + n(cx + len * 0.17) + ' ' + n(top + len * 0.67) + ' l' + n(len * 0.02) + ' ' + n(len * 0.33) +
+      ' m' + n(len * 0.07) + ' ' + n(-len * 0.31) + ' l' + n(len * 0.1) + ' ' + n(len * 0.26) +
+      ' m' + n(-len * 0.24) + ' ' + n(-len * 0.24) + ' l' + n(-len * 0.08) + ' ' + n(len * 0.3) +
+      ' m' + n(len * 0.04) + ' ' + n(-len * 0.32) + ' l' + n(-len * 0.12) + ' ' + n(len * 0.2) + '" stroke="#c7cbc8" stroke-width="' + n(w) + '" fill="none" stroke-linecap="round"/>';
+  }
+
+  /* One scavenged ornament hanging on a string from (x, y). Units are em. */
+  function trinket(x, y, kind, rand, size) {
+    var len = 0.25 + rand() * 0.45;
+    var tilt = (rand() - 0.5) * 18;
+    var s = size || 1;
+    var out = '<g transform="translate(' + n(x) + ' ' + n(y) + ') rotate(' + n(tilt) + ')">' +
+      '<line x1="0" y1="0" x2="0" y2="' + n(len) + '" stroke="#b9b2a0" stroke-width=".025"/>';
+    var top = len;
+    if (kind === 'cap') out += capShape(0, top + 0.24 * s, 0.24 * s, CAP_PAINT[Math.floor(rand() * CAP_PAINT.length)]);
+    else if (kind === 'can') out += canShape(0, top, 0.34 * s, 0.48 * s);
+    else if (kind === 'fork') out += forkShape(0, top, 0.85 * s);
+    else if (kind === 'rad') {
+      out += '<circle class="rad-glow" cx="0" cy="' + n(top + 0.3 * s) + '" r="' + n(0.75 * s) + '" fill="url(#rb-rad)"/>' +
+        glassShape(0, top + 0.3 * s, 0.22 * s, '#9dff4a', false);
+    } else out += glassShape(0, top + 0.3 * s, 0.22 * s, GLASS_FADED[Math.floor(rand() * GLASS_FADED.length)], rand() < 0.5);
+    return out + '</g>';
+  }
+
+  var TRINKETS = ['cap', 'glass', 'can', 'cap', 'fork', 'glass', 'rad', 'cap'];
+
+  /* Something scavenged, hung off the side of a sign. */
+  function signDecor(theme, rand) {
+    if (theme !== 'wasteland' || rand() < 0.35) return null;
+    var kind = ['cap', 'glass', 'can', 'cap', 'rad'][Math.floor(rand() * 5)];
+    var side = rand() < 0.5 ? 'left' : 'right';
+    var node = svg('-1 -0.2 2 2.8', 'sign-trinket ' + side,
+      '<defs>' + radGradient() + '</defs>' + trinket(0, 0, kind, rand, 2.1) +
+      '<circle cx="0" cy="0" r=".09" fill="#5f5a52"/>');
+    return node;
+  }
+
+  function radGradient() {
+    return '<radialGradient id="rb-rad"><stop offset="0" stop-color="#9dff4a" stop-opacity=".75"/>' +
+      '<stop offset=".4" stop-color="#7dff3a" stop-opacity=".25"/><stop offset="1" stop-color="#7dff3a" stop-opacity="0"/></radialGradient>';
+  }
+
+  /* Some letters of the bar name are chipped pre-war glass ornaments. */
+  function tileFor(theme, index) {
+    if (theme !== 'wasteland' || index % 3 !== 1) return null;
+    return index % 2 ? 'orn orn-worn worn-red' : 'orn orn-worn worn-teal';
+  }
+
   /* ---------- Corner decorations (left of the bar name) ---------- */
 
-  function tireWreath(rand) {
-    var tread = '';
-    for (var a = 0; a < 360; a += 10) {
-      var r1 = a * Math.PI / 180;
-      var r2 = (a + 5) * Math.PI / 180;
-      tread += '<path d="M' + n(50 + 40 * Math.cos(r1)) + ' ' + n(50 + 40 * Math.sin(r1)) +
-        ' L' + n(50 + 45 * Math.cos(r1 + 0.03)) + ' ' + n(50 + 45 * Math.sin(r1 + 0.03)) +
-        ' L' + n(50 + 45 * Math.cos(r2)) + ' ' + n(50 + 45 * Math.sin(r2)) +
-        ' L' + n(50 + 40 * Math.cos(r2 + 0.03)) + ' ' + n(50 + 40 * Math.sin(r2 + 0.03)) + ' Z" fill="#141414"/>';
+  /* A dented pre-war aluminum tree, propped on rebar in a hubcap, hung with scavenged junk. */
+  function scrapTree(rand) {
+    var tiers = '';
+    var rows = [[18, 33, 9], [27, 45, 15], [38, 58, 21], [51, 73, 27], [66, 90, 33]];
+    rows.forEach(function (row, i) {
+      var top = row[0];
+      var bottom = row[1];
+      var half = row[2];
+      var lean = i === 2 ? 4 : (i === 4 ? -2 : 0);
+      var rusty = i === 3;
+      tiers += '<g transform="rotate(' + lean + ' 45 ' + top + ')">';
+      tiers += '<polygon points="45,' + (top - 6) + ' ' + (45 - half) + ',' + bottom + ' ' + (45 + half) + ',' + bottom + '" fill="' + (rusty ? 'url(#rust-tier)' : 'url(#alu-old)') + '"/>';
+      if (!rusty) {
+        for (var k = -half; k <= half; k += 2.2) {
+          if (rand() < 0.22) continue; // missing branches
+          tiers += '<line x1="45" y1="' + (top - 2) + '" x2="' + n(45 + k) + '" y2="' + n(bottom + rand() * 1.4) +
+            '" stroke="' + (rand() < 0.5 ? '#e8ece9' : '#8d9893') + '" stroke-width=".55" opacity=".85"/>';
+        }
+      } else {
+        tiers += '<circle cx="' + (45 - half * 0.5) + '" cy="' + (bottom - 4) + '" r=".9" fill="#d8d2c4"/>' +
+          '<circle cx="' + (45 + half * 0.55) + '" cy="' + (bottom - 4) + '" r=".9" fill="#d8d2c4"/>';
+      }
+      tiers += '</g>';
+    });
+    var junk = capShape(37, 40, 3.3, '#b8352a') + glassShape(55, 52, 3.6, '#5f9690', true) +
+      capShape(30, 66, 3.3, '#c9a227') + canShape(57, 62, 5, 7) +
+      '<circle cx="44" cy="80" r="7" fill="url(#rb-rad)"/>' + glassShape(44, 80, 3.6, '#9dff4a', false) +
+      glassShape(26, 85, 3.4, '#c4a24c', false) + capShape(66, 85, 3.3, '#3c6fa8');
+    var lights = '';
+    [[33, 31, '#ff3b2f'], [52, 40, '#39e66b'], [28, 52, '#ffb22e'], [61, 70, '#4aa8ff'], [35, 74, '#55534d'], [70, 89, '#ff3b2f'], [20, 90, '#39e66b']].forEach(function (b) {
+      lights += (b[2] === '#55534d' ? '' : '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="4" fill="' + b[2] + '" opacity=".28"/>') +
+        '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="1.3" fill="' + b[2] + '"/>';
+    });
+    var star = '';
+    for (var i = 0; i < 10; i++) {
+      var ang = -Math.PI / 2 + i * Math.PI / 5;
+      var r = i % 2 ? 3.6 : 9;
+      star += (i ? ' ' : '') + n(45 + r * Math.cos(ang)) + ',' + n(9 + r * Math.sin(ang));
     }
-    var greens = ['#24502c', '#2f6337', '#3b7442', '#1d4325'];
-    return svg('0 0 100 100', 'corner corner-tire',
-      '<circle cx="50" cy="50" r="33" fill="none" stroke="#1c1c1c" stroke-width="20"/>' + tread +
-      '<circle cx="50" cy="50" r="33" fill="none" stroke="#2b2b2b" stroke-width="12"/>' +
-      '<circle cx="50" cy="50" r="23.5" fill="none" stroke="#3a3a3a" stroke-width="1.6"/>' +
-      '<circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>' +
-      '<path d="M18 36 A36 36 0 0 1 70 17" fill="none" stroke="#e5e7e2" stroke-width="6" stroke-linecap="round"/>' +
-      '<path d="M22 31 A33 33 0 0 1 64 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>' +
-      needleRing(50, 50, 33, 95, 265, 9, rand, greens, 6) +
-      '<circle cx="24" cy="62" r="2.6" fill="#c8231a"/><circle cx="27" cy="66" r="2.2" fill="#e2392c"/>' +
-      '<circle cx="40" cy="80" r="2.4" fill="#c8231a"/><circle cx="20" cy="50" r="2.2" fill="#e2392c"/>' +
-      '<g transform="translate(60 84) rotate(12)"><circle r="6" fill="#c9a227"/>' +
-        '<circle r="4.3" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1"/></g>' +
-      '<path d="M60 78 L57 70" stroke="#777" stroke-width=".8"/>' +
-      bow(50, 84, 1.05, '#c8231a', '#8e150f'));
+    var spokes = '';
+    for (var a = 0; a < 360; a += 30) {
+      var rad = a * Math.PI / 180;
+      spokes += '<line x1="45" y1="106" x2="' + n(45 + 19 * Math.cos(rad)) + '" y2="' + n(106 + 5 * Math.sin(rad)) + '" stroke="#7f8884" stroke-width=".8"/>';
+    }
+    return svg('0 0 90 116', 'corner corner-tree corner-scrap',
+      '<defs><linearGradient id="alu-old" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#6f7a74"/><stop offset=".45" stop-color="#d3d8d3"/><stop offset="1" stop-color="#848f89"/></linearGradient>' +
+        '<linearGradient id="rust-tier" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a4823"/><stop offset=".5" stop-color="#6a3018"/><stop offset="1" stop-color="#9a5a2b"/></linearGradient>' +
+        radGradient() + '</defs>' +
+      '<ellipse cx="45" cy="106" rx="23" ry="6.5" fill="#9aa39e"/>' + spokes +
+      '<ellipse cx="45" cy="106" rx="7" ry="2" fill="#c9d0cc"/>' +
+      '<path d="M36 103 q4 3 9 1" stroke="#5b625e" stroke-width="1.2" fill="none"/>' +
+      '<rect x="43.4" y="12" width="3.2" height="94" fill="#6b3b22"/>' +
+      '<path d="M43.4 20 h3.2 M43.4 30 h3.2 M43.4 40 h3.2 M43.4 50 h3.2 M43.4 60 h3.2 M43.4 70 h3.2 M43.4 80 h3.2 M43.4 90 h3.2 M43.4 100 h3.2" stroke="#3e2112" stroke-width="1.2"/>' +
+      tiers + lights + junk +
+      '<g transform="rotate(14 45 9)"><polygon points="' + star + '" fill="#b9bdb8" stroke="#7c827e" stroke-width=".8"/>' +
+        '<circle cx="45" cy="9" r="2.4" fill="none" stroke="#7c827e" stroke-width=".7"/></g>');
   }
+
 
   function aluminumTree() {
     var tiers = '';
@@ -212,7 +331,7 @@
   }
 
   function corner(theme, rand) {
-    if (theme === 'wasteland') return tireWreath(rand);
+    if (theme === 'wasteland') return scrapTree(rand);
     if (theme === 'atomic') return aluminumTree();
     if (theme === 'classic') return evergreenWreath(rand);
     return null;
@@ -227,6 +346,12 @@
     back.className = 'decor-back';
     back.setAttribute('aria-hidden', 'true');
     layers.push(back);
+    if (theme === 'wasteland') {
+      var posters = document.createElement('div');
+      posters.className = 'posters';
+      posters.setAttribute('aria-hidden', 'true');
+      layers.push(posters);
+    }
     if (theme === 'wasteland' || theme === 'classic') {
       var snow = document.createElement('div');
       snow.className = 'snow';
@@ -334,11 +459,13 @@
       var slope = sags[i] * 4 * (1 - 2 * t) / span;
       var angle = Math.atan(slope) * 180 / Math.PI + (rand() - 0.5) * 2 * cfg.jitter;
       var scale = cfg.scale[0] + rand() * (cfg.scale[1] - cfg.scale[0]);
-      var colorIndex = cfg.colors.length > 1 ? count % cfg.colors.length : 0;
-      if (cfg.colors.length > 2 && rand() < 0.35) colorIndex = Math.floor(rand() * cfg.colors.length);
+      var palette = cfg.rad ? cfg.colors.length - 1 : cfg.colors.length; // the last color is kept for glowing green bulbs
+      var colorIndex = palette > 1 ? count % palette : 0;
+      if (palette > 2 && rand() < 0.35) colorIndex = Math.floor(rand() * palette);
       var state = '';
       var delay = 0;
-      if (cfg.dead && rand() < cfg.dead) state = 'dead';
+      if (cfg.rad && rand() < cfg.rad) { colorIndex = cfg.colors.length - 1; state = 'rad'; delay = -n(rand() * 5); }
+      else if (cfg.dead && rand() < cfg.dead) state = 'dead';
       else if (flickersLeft > 0 && rand() < 0.12) { state = 'flicker'; flickersLeft--; delay = -n(rand() * 7); }
       if (cfg.bulb === 'fairy') {
         y += (count % 2 ? 0.16 : -0.14);
@@ -349,11 +476,112 @@
       count++;
     }
 
+    var trinkets = '';
+    if (cfg.trinketEvery) {
+      var turn = 0;
+      for (var tx = cfg.spacing * 1.5; tx < W - 0.5; tx += cfg.spacing * cfg.trinketEvery) {
+        var ti = Math.min(swags - 1, Math.floor(tx / span));
+        var tt = (tx - ti * span) / span;
+        var ty = cfg.hook + sags[ti] * 4 * tt * (1 - tt);
+        trinkets += trinket(tx, ty, TRINKETS[turn++ % TRINKETS.length], rand, 2.3);
+      }
+    }
+
     var hooks = '';
     for (var h = 0; h <= swags; h++) hooks += hookMarkup(cfg, h * span, cfg.hook, h, rand);
 
     box.innerHTML = '<svg viewBox="0 0 ' + n(W) + ' ' + n(H) + '" preserveAspectRatio="none" aria-hidden="true">' +
-      defs + wireMarkup(cfg, d) + bulbs + hooks + '</svg>';
+      defs.replace('</defs>', radGradient() + '</defs>') + wireMarkup(cfg, d) + trinkets + bulbs + hooks + '</svg>';
+  }
+
+  /* ---------- Faded pre-war holiday ads pasted on the wall ---------- */
+
+  var TREFOIL = '<circle cx="0" cy="0" r="1.2" fill="currentColor"/>' +
+    [0, 120, 240].map(function (a) {
+      return '<path transform="rotate(' + a + ')" d="M0 0 L-2.6 -4.5 A5.2 5.2 0 0 1 2.6 -4.5 Z" fill="currentColor"/>';
+    }).join('');
+
+  var POSTERS = [
+    {
+      cls: 'p-shelter',
+      html: '<div class="p-band">Santa\'s coming!</div>' +
+        '<div class="p-body"><svg viewBox="-7 -7 14 14" class="p-mark" aria-hidden="true">' +
+          '<circle r="6.6" fill="#e9d9b4"/><circle r="6.6" fill="none" stroke="currentColor" stroke-width=".7"/>' +
+          '<g transform="scale(.95)">' + TREFOIL + '</g></svg>' +
+        '<div class="p-text">Is your shelter stocked for the holidays?</div></div>' +
+        '<div class="p-foot">Holiday Civil Defense Committee</div>'
+    },
+    {
+      cls: 'p-watch',
+      html: '<div class="p-script">Give Dad the</div><div class="p-big">Glow</div><div class="p-script">he deserves!</div>' +
+        '<svg viewBox="-10 -10 20 20" class="p-mark" aria-hidden="true"><circle r="8.6" fill="#2a2f2a"/>' +
+          '<circle r="7.6" fill="#13261a"/><g stroke="#b7ff7a" stroke-width="1.1" stroke-linecap="round">' +
+          '<path d="M0 -6 v1.6 M6 0 h-1.6 M0 6 v-1.6 M-6 0 h1.6"/><path d="M0 0 L3 -3.4 M0 0 L-1.6 2.4"/></g></svg>' +
+        '<div class="p-foot">Radiant wristwatches · glows all night, all year</div>'
+    },
+    {
+      cls: 'p-cake',
+      html: '<div class="p-burst"><svg viewBox="-10 -10 20 20" aria-hidden="true">' + (function () {
+          var pts = '';
+          for (var i = 0; i < 24; i++) {
+            var a = Math.PI * i / 12;
+            var r = i % 2 ? 4 : 9.6;
+            pts += (i ? ' ' : '') + n(r * Math.cos(a)) + ',' + n(r * Math.sin(a));
+          }
+          return '<polygon points="' + pts + '" fill="#e0a83a"/>';
+        })() + '</svg><span>New!</span></div>' +
+        '<div class="p-script">Atomic Age</div><div class="p-big">Fruitcake</div>' +
+        '<div class="p-text">Keeps 1,000 years!</div><div class="p-foot">Season\'s Greetings</div>'
+    }
+  ];
+
+  /* Hangs posters in the biggest gaps between signs. Call after the signs are laid out. */
+  function placePosters(wall, theme, fontPx, rand) {
+    var layer = wall.querySelector('.posters');
+    if (!layer) return;
+    layer.textContent = '';
+    var wallRect = wall.getBoundingClientRect();
+    var gaps = [];
+    Array.prototype.forEach.call(wall.querySelectorAll('.menu .col'), function (col) {
+      var colRect = col.getBoundingClientRect();
+      var y = colRect.top;
+      Array.prototype.forEach.call(col.children, function (card) {
+        var r = card.getBoundingClientRect();
+        gaps.push({ col: colRect, top: y, bottom: r.top });
+        y = r.bottom;
+      });
+      gaps.push({ col: colRect, top: y, bottom: colRect.bottom });
+    });
+    gaps = gaps.filter(function (g) { return g.bottom - g.top > fontPx * 3; })
+      .sort(function (a, b) { return (b.bottom - b.top) - (a.bottom - a.top); })
+      .slice(0, POSTERS.length);
+
+    var order = POSTERS.slice();
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1));
+      var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+
+    gaps.forEach(function (gap, k) {
+      var poster = order[k];
+      var width = Math.min(gap.col.width * 0.74, fontPx * 11);
+      var height = width * 1.3;
+      var cx = gap.col.left + gap.col.width / 2 + (rand() - 0.5) * gap.col.width * 0.24 - wallRect.left;
+      // Centered in the gap, tucked behind the signs around it, but not hanging off the bottom of the board.
+      var cy = (gap.top + gap.bottom) / 2;
+      cy = Math.min(cy, gap.col.bottom + fontPx * 0.4 - height / 2);
+      cy = Math.max(cy, gap.col.top - fontPx * 1.5 + height / 2) - wallRect.top;
+      var node = document.createElement('div');
+      node.className = 'poster ' + poster.cls;
+      node.innerHTML = poster.html;
+      node.style.width = width + 'px';
+      node.style.height = height + 'px';
+      node.style.left = (cx - width / 2) + 'px';
+      node.style.top = (cy - height / 2) + 'px';
+      node.style.fontSize = (width / 10) + 'px';
+      node.style.transform = 'rotate(' + n((rand() - 0.5) * 7) + 'deg)';
+      layer.appendChild(node);
+    });
   }
 
   window.RayBarThemes = {
@@ -363,6 +591,9 @@
     priceIcon: priceIcon,
     corner: corner,
     backLayers: backLayers,
-    drawLights: drawLights
+    drawLights: drawLights,
+    tileFor: tileFor,
+    signDecor: signDecor,
+    placePosters: placePosters
   };
 })();

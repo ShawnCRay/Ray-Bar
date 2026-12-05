@@ -405,7 +405,34 @@
     document.getElementById('wall-choices').classList.toggle('is-off', theme.ownWall);
     wallNote.hidden = !theme.ownWall;
     wallNote.textContent = theme.ownWall ? theme.name + ' brings its own wall. Your choice comes back when you switch themes.' : '';
+    showHolidayBox();
   }
+
+  /* The holiday drinks swap: shown with a Christmas theme, or while a holiday menu is in use. */
+  function showHolidayBox() {
+    var alt = menu.alt;
+    var box = document.getElementById('holiday-box');
+    var text = document.getElementById('holiday-text');
+    var button = document.getElementById('holiday-swap');
+    box.hidden = menu.settings.theme === 'none' && !alt;
+    if (alt && alt.kind === 'regular') {
+      text.textContent = 'are on the sign now. Your regular drinks, tagline, neon and footer are saved.';
+      button.textContent = 'Bring back my regular drinks';
+    } else if (alt) {
+      text.textContent = 'are saved, just as you left them.';
+      button.textContent = 'Use holiday drinks again';
+    } else {
+      text.textContent = 'Start from a ready-made holiday drink list to suit this theme. Your regular drinks, tagline, neon and footer are kept, and you can switch back any time.';
+      button.textContent = 'Use holiday drinks';
+    }
+  }
+
+  document.getElementById('holiday-swap').addEventListener('click', function () {
+    var toHoliday = !(menu.alt && menu.alt.kind === 'regular');
+    undoable(toHoliday ? 'Holiday drinks are on' : 'Regular drinks are back', function () {
+      RB.swapAlt(menu);
+    });
+  });
 
   document.querySelectorAll('[data-bind]').forEach(function (input) {
     var path = input.getAttribute('data-bind');

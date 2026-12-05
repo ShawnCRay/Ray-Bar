@@ -15,7 +15,12 @@ There is also a separate **booth sign** for the business, Ray Bar Boozy Extracts
 
 - **Signs (sections):** title, a small note, sign style (rusted metal, painted wood, enamel plate, hazard yellow, cardboard, chalkboard, atomic diner, or auto), shown or hidden, order.
 - **Drinks:** name, description, price, in stock or out, house special (gets a star).
-- **Look:** wall (concrete, wood paneling, corrugated metal), number of columns (auto picks whatever makes the text biggest), prices on or off, descriptions on or off, and whether drinks you're out of get stamped **OUT** or hidden.
+- **Theme:** redecorates the whole sign without changing the drinks. **Scrapyard** is the everyday look. The Christmas themes are:
+  - **Wasteland Christmas:** the scrapyard decked out with pre-war Christmas junk. Scavenged string lights with a few dead bulbs and a few glowing green ones, bottle caps, tin cans and chipped glass ornaments hanging off the lights and signs, a dented aluminum tree propped on rebar, snow on everything with the odd glowing flake, and faded 1950s holiday ads pasted on the wall between the signs.
+  - **Atomic Christmas:** a clean 1950s Christmas from before the bombs. Glass ornament letters, an aluminum tree, starburst wallpaper, pastel lights.
+  - **Classic Christmas:** regular cozy Christmas, red and green with garland and fairy lights.
+- **Holiday drinks:** with a Christmas theme on, **Use holiday drinks** swaps in a ready-made holiday list (drinks, tagline, neon and footer) to suit the theme. Your regular menu is saved with it, so **Bring back my regular drinks** puts it all back, from any device. Edits to either list are kept when you switch.
+- **Look:** wall (concrete, wood paneling, corrugated metal; Atomic and Classic Christmas bring their own), number of columns (auto picks whatever makes the text biggest), prices on or off, descriptions on or off, and whether drinks you're out of get stamped **OUT** or hidden.
 - **Prices:** a plain number like `12` shows with a bottle cap. Anything else (`$8`, `free`) shows as typed.
 
 ## Addresses
@@ -69,9 +74,11 @@ Then open http://localhost:8000 for the sign and http://localhost:8000/edit.html
 index.html             the sign
 edit.html              the editor
 css/sign.css           the scrapyard look (all textures are generated in CSS and SVG, no image files)
+css/themes.css         the seasonal themes' colors and textures
 css/editor.css         the editor's styling
 js/config.js           where the published menu lives on GitHub
 js/store.js            menu data, the sample menu, saving, loading and publishing
+js/themes.js           the seasonal themes' decorations (lights, trees, posters, ornaments)
 js/sign.js             draws the wall, fits it to the screen, checks for new menus, keeps the screen on
 js/editor.js           the editor, including connecting and publishing
 manifest.webmanifest   lets it install to the Home Screen

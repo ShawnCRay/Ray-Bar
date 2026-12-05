@@ -93,11 +93,13 @@
     }
 
     var first = true;
+    var index = 0;
     name.toUpperCase().trim().split(/\s+/).forEach(function (wordText) {
       if (!wordText) return;
       var word = el('span', 'word');
       Array.from(wordText).forEach(function (ch) {
-        var tile = el('span', 'tile t-' + nextStyle().split(' ').join(' t-'));
+        var style = TH.tileFor(theme, index++) || nextStyle();
+        var tile = el('span', 'tile t-' + style.split(' ').join(' t-'));
         tile.setAttribute('aria-hidden', 'true');
         tile.style.setProperty('--rot', tilt(rand, 2.5, 8).toFixed(1) + 'deg');
         tile.style.setProperty('--dy', between(rand, -0.09, 0.09).toFixed(2) + 'em');
@@ -218,6 +220,8 @@
       card.appendChild(el('span', 'tape tape-l'));
       card.appendChild(el('span', 'tape tape-r'));
     }
+    var extra = TH.signDecor(settings.theme, rand);
+    if (extra) card.appendChild(extra);
     if (section.title.trim()) card.appendChild(el('h2', null, section.title));
     if (section.note.trim()) card.appendChild(el('p', 'note', section.note));
     items.forEach(function (it) {
@@ -364,6 +368,7 @@
     wall.setAttribute('data-columns', best.columns);
     var lights = wall.querySelector('.lights');
     if (lights) TH.drawLights(lights, menu.settings.theme, lights.clientWidth, finalSize, seeded(hash('lights' + menu.settings.theme)));
+    TH.placePosters(wall, menu.settings.theme, finalSize, seeded(hash('posters' + menu.bar.name)));
   }
 
   var resizeTimer = null;

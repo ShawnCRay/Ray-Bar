@@ -34,7 +34,7 @@
    */
   var THEMES = [
     { id: 'none', name: 'Scrapyard', note: 'The everyday look', ownWall: false },
-    { id: 'wasteland', name: 'Wasteland Christmas', note: 'Scavenged lights, snow on the scrap', ownWall: false },
+    { id: 'wasteland', name: 'Wasteland Christmas', note: 'The scrapyard, decked out with pre-war Christmas junk', ownWall: false },
     { id: 'atomic', name: 'Atomic Christmas', note: 'A 1950s holiday, before the bombs', ownWall: true },
     { id: 'classic', name: 'Classic Christmas', note: 'Cozy, red and green, no wasteland', ownWall: true }
   ];
@@ -131,8 +131,121 @@
           ]
         }
       ],
+      alt: null,
       updatedAt: ''
     };
+  }
+
+  /*
+   * Ready-made holiday drink lists, one to suit each Christmas theme.
+   * "Use holiday drinks" in the editor swaps one in and keeps the regular
+   * menu (see swapAlt), so nothing is lost.
+   */
+  function holidayMenu(theme) {
+    if (theme === 'atomic') {
+      return {
+        bar: { tagline: 'Merry Christmas from the Atomic Age!', neon: 'NOEL', footer: 'Season\'s greetings · Duck and cover under the mistletoe' },
+        sections: [
+          holidaySection('Holiday Cocktails', '', 'rust', [
+            item('Tom & Jerry', 'Warm batter, brandy, rum, nutmeg. Mother\'s famous recipe!', '12', { featured: true }),
+            item('Grasshopper', 'Crème de menthe, crème de cacao, cream', '11'),
+            item('Brandy Alexander', 'Brandy, cacao, cream, a dash of nutmeg', '11'),
+            item('Pink Squirrel', 'Crème de noyaux, cacao, cream. Pretty in pink', '10'),
+            item('Champagne Cocktail', 'Sugar cube, bitters, bubbles', '12')
+          ]),
+          holidaySection('Beer', 'Ice cold, just like the commercials', 'wood', [
+            item('Winter Lager', 'Smooth and crisp', '5'),
+            item('Holiday Ale', 'Spiced and sparkling', '6')
+          ]),
+          holidaySection('Wine & Bubbly', '', 'enamel', [
+            item('Mulled Wine', 'Warm red with orange and clove', '9'),
+            item('Bubbly', 'Pop the cork, it\'s Christmas!', '10')
+          ]),
+          holidaySection('For the Kids', 'Zero proof, all cheer', 'caution', [
+            item('Shirley Temple', 'Ginger ale, grenadine, a cherry on top', '4'),
+            item('Hot Cocoa', 'Whipped cream and a candy cane', '4'),
+            item('Atomic Punch', 'Cherry, lime and fizz. Totally safe!', '4')
+          ])
+        ]
+      };
+    }
+    if (theme === 'classic') {
+      return {
+        bar: { tagline: 'Merry Christmas & Cheers!', neon: 'NOEL', footer: 'Merry Christmas · Happy New Year · Drink responsibly' },
+        sections: [
+          holidaySection('Holiday Cocktails', '', 'rust', [
+            item('Eggnog', 'Bourbon, rum, cream, fresh nutmeg', '12', { featured: true }),
+            item('Hot Toddy', 'Whiskey, honey, lemon, cinnamon', '10'),
+            item('Cranberry Mule', 'Vodka, cranberry, ginger beer, lime', '10'),
+            item('Peppermint White Russian', 'Vodka, coffee liqueur, peppermint cream', '12'),
+            item('Gingerbread Old Fashioned', 'Bourbon, gingerbread syrup, orange', '12')
+          ]),
+          holidaySection('Beer', 'Ask what\'s on tap', 'wood', [
+            item('Winter Ale', 'Spiced and malty', '7'),
+            item('Christmas Stout', 'Chocolate and roasted malt', '6'),
+            item('Pilsner', 'Crisp and clean', '5')
+          ]),
+          holidaySection('Wine', '', 'enamel', [
+            item('Mulled Wine', 'Red wine, orange, clove, star anise', '9'),
+            item('Prosecco', 'Bubbles for the season', '10')
+          ]),
+          holidaySection('Zero Proof', 'Warm and cozy', 'caution', [
+            item('Hot Cocoa', 'Whipped cream and a candy cane', '4'),
+            item('Spiced Cider', 'Apple, cinnamon, orange', '4')
+          ])
+        ]
+      };
+    }
+    return {
+      bar: { tagline: 'Nuclear winter is coming. Stay warm.', neon: 'NOEL', footer: 'Caps only · No tabs · Peace on Earth, what\'s left of it' },
+      sections: [
+        holidaySection('Holiday Cocktails', '', 'rust', [
+          item('Irradiated Eggnog', 'Bourbon, rum, nutmeg. Glows a little, that\'s normal', '12', { featured: true }),
+          item('Hot Toddy', 'Whiskey, honey, lemon. Cures what ails you, mostly', '10'),
+          item('Nuclear Winter Mule', 'Vodka, cranberry, ginger beer, lime', '10'),
+          item('Candy Cane Martini', 'Vodka, white chocolate, crushed peppermint', '12'),
+          item('Spiked Cocoa', 'Rationed. Ask again tomorrow', '8', { available: false })
+        ]),
+        holidaySection('Beer', 'Ask what\'s cold. Everything\'s cold.', 'wood', [
+          item('Winter Warmer', 'Spiced ale, malty and strong', '7'),
+          item('Snowmelt Lager', 'Crisp. We think it\'s snow', '5'),
+          item('Stout', 'Dark as the longest night', '6')
+        ]),
+        holidaySection('Wine', '', 'enamel', [
+          item('Mulled Wine', 'Red, orange, clove. Warmed on the barrel fire', '9'),
+          item('Prosecco', 'For the new year, if there is one', '10')
+        ]),
+        holidaySection('Zero Proof', 'Zero rads, all cheer', 'caution', [
+          item('Hot Cocoa', 'With marshmallows from a pre-war tin', '4'),
+          item('Spiced Cider', 'Apple, cinnamon, warm', '4'),
+          item('Clean Water', 'Filtered. Probably.', '1')
+        ])
+      ]
+    };
+  }
+
+  function holidaySection(title, note, style, items) {
+    return { id: uid(), title: title, note: note, style: style, visible: true, items: items };
+  }
+
+  /*
+   * Switches between the regular menu and the holiday one. The menu not
+   * on show is kept in menu.alt (its drinks, tagline, neon and footer), so
+   * either can come back, on any device. Changes the menu in place.
+   */
+  function swapAlt(menu) {
+    var current = {
+      kind: menu.alt && menu.alt.kind === 'regular' ? 'holiday' : 'regular',
+      bar: { tagline: menu.bar.tagline, neon: menu.bar.neon, footer: menu.bar.footer },
+      sections: menu.sections
+    };
+    var next = menu.alt || holidayMenu(menu.settings.theme);
+    menu.bar.tagline = next.bar.tagline;
+    menu.bar.neon = next.bar.neon;
+    menu.bar.footer = next.bar.footer;
+    menu.sections = next.sections;
+    menu.alt = current;
+    return menu;
   }
 
   function str(value, fallback) {
@@ -155,7 +268,6 @@
     var bar = src.bar && typeof src.bar === 'object' ? src.bar : {};
     var settings = src.settings && typeof src.settings === 'object' ? src.settings : {};
     var sections = Array.isArray(src.sections) ? src.sections : [];
-    var styleIds = ['auto'].concat(ids(SIGN_STYLES));
 
     return {
       version: 1,
@@ -173,27 +285,44 @@
         showDescriptions: bool(settings.showDescriptions, true),
         soldOut: settings.soldOut === 'hide' ? 'hide' : 'show'
       },
-      sections: sections.filter(function (s) { return s && typeof s === 'object'; }).map(function (sec) {
-        var items = Array.isArray(sec.items) ? sec.items : [];
-        return {
-          id: str(sec.id) || uid(),
-          title: str(sec.title),
-          note: str(sec.note),
-          style: oneOf(sec.style, styleIds, 'auto'),
-          visible: bool(sec.visible, true),
-          items: items.filter(function (i) { return i && typeof i === 'object'; }).map(function (it) {
-            return {
-              id: str(it.id) || uid(),
-              name: str(it.name),
-              description: str(it.description),
-              price: str(it.price),
-              available: bool(it.available, true),
-              featured: bool(it.featured, false)
-            };
-          })
-        };
-      }),
+      sections: normalizeSections(sections),
+      alt: normalizeAlt(src.alt),
       updatedAt: str(src.updatedAt)
+    };
+  }
+
+  function normalizeSections(sections) {
+    var styleIds = ['auto'].concat(ids(SIGN_STYLES));
+    return sections.filter(function (s) { return s && typeof s === 'object'; }).map(function (sec) {
+      var items = Array.isArray(sec.items) ? sec.items : [];
+      return {
+        id: str(sec.id) || uid(),
+        title: str(sec.title),
+        note: str(sec.note),
+        style: oneOf(sec.style, styleIds, 'auto'),
+        visible: bool(sec.visible, true),
+        items: items.filter(function (i) { return i && typeof i === 'object'; }).map(function (it) {
+          return {
+            id: str(it.id) || uid(),
+            name: str(it.name),
+            description: str(it.description),
+            price: str(it.price),
+            available: bool(it.available, true),
+            featured: bool(it.featured, false)
+          };
+        })
+      };
+    });
+  }
+
+  /* The menu that isn't on show (regular or holiday), or null. */
+  function normalizeAlt(alt) {
+    if (!alt || typeof alt !== 'object' || !Array.isArray(alt.sections)) return null;
+    var bar = alt.bar && typeof alt.bar === 'object' ? alt.bar : {};
+    return {
+      kind: alt.kind === 'holiday' ? 'holiday' : 'regular',
+      bar: { tagline: str(bar.tagline), neon: str(bar.neon), footer: str(bar.footer) },
+      sections: normalizeSections(alt.sections)
     };
   }
 
@@ -436,6 +565,8 @@
     uid: uid,
     resolveStyle: resolveStyle,
     sampleMenu: sampleMenu,
+    holidayMenu: holidayMenu,
+    swapAlt: swapAlt,
     normalize: normalize,
     sameMenu: sameMenu,
     storageAvailable: storageAvailable,
