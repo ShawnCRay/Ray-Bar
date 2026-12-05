@@ -56,6 +56,10 @@ The key is stored only in that device's browser and can only change this repo. I
 - The site itself is served from the `main` branch by GitHub Pages, so publishing a menu doesn't rebuild the site.
 - Where the menu lives is set in `js/config.js`. Change it there if the repo is renamed or moved.
 
+## Updating the code
+
+GitHub Pages lets browsers keep a copy of each file for 10 minutes. So a phone never mixes a new page with old scripts, `index.html` and `edit.html` load every stylesheet and script with a version tag (`?v=...`). When you change any file in `css/` or `js/`, change that tag in both pages (and in the preview's `index.html?preview=1&v=...` in `edit.html`).
+
 ## Hosting
 
 The pages are plain HTML, CSS and JavaScript with no build step. They need to be served over HTTPS so the iPad can reach them, for example with GitHub Pages, Cloudflare Pages or Netlify. The fonts load from Google Fonts.
