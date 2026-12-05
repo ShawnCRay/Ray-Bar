@@ -27,6 +27,18 @@
     { id: 'metal', name: 'Corrugated metal' }
   ];
 
+  /*
+   * Seasonal themes. A theme redecorates the whole sign without touching the
+   * menu: the drinks, the text and each sign's style stay as they are.
+   * ownWall: the theme brings its own wall, so the Wall choice is set aside.
+   */
+  var THEMES = [
+    { id: 'none', name: 'Scrapyard', note: 'The everyday look', ownWall: false },
+    { id: 'wasteland', name: 'Wasteland Christmas', note: 'Scavenged lights, snow on the scrap', ownWall: false },
+    { id: 'atomic', name: 'Atomic Christmas', note: 'A 1950s holiday, before the bombs', ownWall: true },
+    { id: 'classic', name: 'Classic Christmas', note: 'Cozy, red and green, no wasteland', ownWall: true }
+  ];
+
   var COLUMN_CHOICES = ['auto', '1', '2', '3', '4'];
 
   function uid() {
@@ -60,6 +72,7 @@
         footer: 'Caps only · No tabs · Drink responsibly'
       },
       settings: {
+        theme: 'none',
         wall: 'concrete',
         columns: 'auto',
         showPrices: true,
@@ -153,6 +166,7 @@
         footer: str(bar.footer)
       },
       settings: {
+        theme: oneOf(settings.theme, ids(THEMES), 'none'),
         wall: oneOf(settings.wall, ids(WALLS), 'concrete'),
         columns: oneOf(String(settings.columns), COLUMN_CHOICES, 'auto'),
         showPrices: bool(settings.showPrices, true),
@@ -417,6 +431,7 @@
     CONFIG: CONFIG,
     SIGN_STYLES: SIGN_STYLES,
     WALLS: WALLS,
+    THEMES: THEMES,
     COLUMN_CHOICES: COLUMN_CHOICES,
     uid: uid,
     resolveStyle: resolveStyle,

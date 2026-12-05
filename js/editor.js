@@ -377,6 +377,7 @@
     });
   }
 
+  buildChoices('theme-choices', 'theme', RB.THEMES);
   buildChoices('wall-choices', 'wall', RB.WALLS);
   buildChoices('column-choices', 'columns', RB.COLUMN_CHOICES.map(function (c) {
     return { id: c, name: c === 'auto' ? 'Auto' : c };
@@ -388,11 +389,22 @@
       if (input.type === 'checkbox') input.checked = !!value;
       else input.value = value;
     });
-    ['wall', 'columns', 'soldOut'].forEach(function (name) {
+    ['theme', 'wall', 'columns', 'soldOut'].forEach(function (name) {
       document.querySelectorAll('input[name="' + name + '"]').forEach(function (radio) {
         radio.checked = radio.value === String(menu.settings[name]);
       });
     });
+    showThemeNotes();
+  }
+
+  /* Describes the chosen theme, and sets the Wall choice aside when the theme brings its own. */
+  function showThemeNotes() {
+    var theme = RB.THEMES.filter(function (t) { return t.id === menu.settings.theme; })[0] || RB.THEMES[0];
+    document.getElementById('theme-note').textContent = theme.note + '.';
+    var wallNote = document.getElementById('wall-note');
+    document.getElementById('wall-choices').classList.toggle('is-off', theme.ownWall);
+    wallNote.hidden = !theme.ownWall;
+    wallNote.textContent = theme.ownWall ? theme.name + ' brings its own wall. Your choice comes back when you switch themes.' : '';
   }
 
   document.querySelectorAll('[data-bind]').forEach(function (input) {
@@ -403,11 +415,12 @@
     });
   });
 
-  ['wall', 'columns', 'soldOut'].forEach(function (name) {
+  ['theme', 'wall', 'columns', 'soldOut'].forEach(function (name) {
     document.querySelectorAll('input[name="' + name + '"]').forEach(function (radio) {
       radio.addEventListener('change', function () {
         if (!radio.checked) return;
         menu.settings[name] = radio.value;
+        if (name === 'theme') showThemeNotes();
         saveNow();
       });
     });

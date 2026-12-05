@@ -1,0 +1,695 @@
+/*
+ * Ray Bar seasonal themes. Each theme is switched on by data-theme on #wall
+ * and redecorates the sign without touching the menu itself. The shapes
+ * (lights, wreaths, hats) are drawn by js/themes.js.
+ */
+
+:root {
+  /* Snowflakes, 1950s wallpaper, snow drifts, holly and a bow */
+  --flakes-far: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle cx='111.8' cy='183.9' r='1.11' fill='%23fff' fill-opacity='0.68'/%3E%3Ccircle cx='117.3' cy='37.7' r='1.16' fill='%23fff' fill-opacity='0.71'/%3E%3Ccircle cx='157.9' cy='19.9' r='1.27' fill='%23fff' fill-opacity='0.60'/%3E%3Ccircle cx='161.4' cy='138.4' r='0.78' fill='%23fff' fill-opacity='0.47'/%3E%3Ccircle cx='191.5' cy='130.3' r='1.58' fill='%23fff' fill-opacity='0.76'/%3E%3Ccircle cx='3.8' cy='105.6' r='0.84' fill='%23fff' fill-opacity='0.48'/%3E%3Ccircle cx='48.8' cy='6.8' r='0.87' fill='%23fff' fill-opacity='0.68'/%3E%3Ccircle cx='167.7' cy='103.8' r='1.10' fill='%23fff' fill-opacity='0.77'/%3E%3Ccircle cx='132.1' cy='91.6' r='1.15' fill='%23fff' fill-opacity='0.59'/%3E%3Ccircle cx='197.6' cy='167.0' r='1.60' fill='%23fff' fill-opacity='0.80'/%3E%3Ccircle cx='46.5' cy='58.2' r='0.98' fill='%23fff' fill-opacity='0.49'/%3E%3Ccircle cx='80.4' cy='168.4' r='1.39' fill='%23fff' fill-opacity='0.64'/%3E%3Ccircle cx='168.4' cy='1.7' r='1.56' fill='%23fff' fill-opacity='0.55'/%3E%3Ccircle cx='94.1' cy='194.6' r='1.52' fill='%23fff' fill-opacity='0.65'/%3E%3Ccircle cx='125.7' cy='155.3' r='0.77' fill='%23fff' fill-opacity='0.58'/%3E%3Ccircle cx='66.8' cy='192.1' r='0.78' fill='%23fff' fill-opacity='0.83'/%3E%3Ccircle cx='49.7' cy='20.9' r='0.81' fill='%23fff' fill-opacity='0.48'/%3E%3Ccircle cx='36.4' cy='111.7' r='1.42' fill='%23fff' fill-opacity='0.67'/%3E%3Ccircle cx='146.0' cy='26.8' r='0.87' fill='%23fff' fill-opacity='0.77'/%3E%3Ccircle cx='84.3' cy='43.0' r='0.80' fill='%23fff' fill-opacity='0.58'/%3E%3Ccircle cx='159.7' cy='61.4' r='1.57' fill='%23fff' fill-opacity='0.89'/%3E%3Ccircle cx='79.0' cy='170.2' r='0.89' fill='%23fff' fill-opacity='0.77'/%3E%3Ccircle cx='197.1' cy='43.1' r='0.79' fill='%23fff' fill-opacity='0.58'/%3E%3Ccircle cx='66.3' cy='59.8' r='1.40' fill='%23fff' fill-opacity='0.49'/%3E%3Ccircle cx='116.4' cy='49.0' r='0.78' fill='%23fff' fill-opacity='0.75'/%3E%3Ccircle cx='90.7' cy='190.9' r='1.03' fill='%23fff' fill-opacity='0.69'/%3E%3Ccircle cx='172.4' cy='37.3' r='1.22' fill='%23fff' fill-opacity='0.53'/%3E%3Ccircle cx='162.6' cy='50.7' r='1.52' fill='%23fff' fill-opacity='0.54'/%3E%3Ccircle cx='186.9' cy='40.1' r='1.37' fill='%23fff' fill-opacity='0.93'/%3E%3Ccircle cx='120.4' cy='84.5' r='1.49' fill='%23fff' fill-opacity='0.50'/%3E%3Ccircle cx='191.9' cy='48.1' r='0.73' fill='%23fff' fill-opacity='0.80'/%3E%3Ccircle cx='164.1' cy='119.1' r='0.93' fill='%23fff' fill-opacity='0.60'/%3E%3Ccircle cx='143.7' cy='14.5' r='0.86' fill='%23fff' fill-opacity='0.56'/%3E%3Ccircle cx='169.6' cy='122.6' r='1.20' fill='%23fff' fill-opacity='0.59'/%3E%3C/svg%3E");
+  --flakes-near: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle cx='187.1' cy='176.2' r='2.89' fill='%23fff' fill-opacity='0.49'/%3E%3Ccircle cx='85.1' cy='105.9' r='2.43' fill='%23fff' fill-opacity='0.52'/%3E%3Ccircle cx='89.1' cy='45.3' r='1.87' fill='%23fff' fill-opacity='0.68'/%3E%3Ccircle cx='18.5' cy='141.3' r='1.63' fill='%23fff' fill-opacity='0.66'/%3E%3Ccircle cx='145.8' cy='72.5' r='2.32' fill='%23fff' fill-opacity='0.48'/%3E%3Ccircle cx='117.3' cy='130.7' r='2.70' fill='%23fff' fill-opacity='0.76'/%3E%3Ccircle cx='73.4' cy='150.4' r='2.96' fill='%23fff' fill-opacity='0.63'/%3E%3Ccircle cx='131.3' cy='63.8' r='2.40' fill='%23fff' fill-opacity='0.49'/%3E%3Ccircle cx='142.6' cy='117.7' r='2.26' fill='%23fff' fill-opacity='0.67'/%3E%3Ccircle cx='38.0' cy='37.3' r='2.50' fill='%23fff' fill-opacity='0.61'/%3E%3Ccircle cx='40.8' cy='25.0' r='2.74' fill='%23fff' fill-opacity='0.50'/%3E%3Ccircle cx='55.9' cy='114.3' r='1.65' fill='%23fff' fill-opacity='0.86'/%3E%3Ccircle cx='74.5' cy='58.6' r='2.06' fill='%23fff' fill-opacity='0.60'/%3E%3Ccircle cx='109.5' cy='53.0' r='2.69' fill='%23fff' fill-opacity='0.50'/%3E%3C/svg%3E");
+  --atomic-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cpolygon points='62.0,46.0 43.7,47.5 55.6,61.6 41.5,49.7 40.0,68.0 38.5,49.7 24.4,61.6 36.3,47.5 18.0,46.0 36.3,44.5 24.4,30.4 38.5,42.3 40.0,24.0 41.5,42.3 55.6,30.4 43.7,44.5' fill='%23f5c84c' fill-opacity='0.55'/%3E%3Cpolygon points='200.0,150.0 175.0,152.1 191.2,171.2 172.1,155.0 170.0,180.0 167.9,155.0 148.8,171.2 165.0,152.1 140.0,150.0 165.0,147.9 148.8,128.8 167.9,145.0 170.0,120.0 172.1,145.0 191.2,128.8 175.0,147.9' fill='%23fff4dc' fill-opacity='0.32'/%3E%3Cpolygon points='212.0,40.0 201.9,41.1 206.0,50.4 200.0,42.2 194.0,50.4 198.1,41.1 188.0,40.0 198.1,38.9 194.0,29.6 200.0,37.8 206.0,29.6 201.9,38.9' fill='%23f58bb5' fill-opacity='0.5'/%3E%3Cpolygon points='84.0,190.0 72.2,191.3 77.0,202.1 70.0,192.5 63.0,202.1 67.8,191.3 56.0,190.0 67.8,188.7 63.0,177.9 70.0,187.5 77.0,177.9 72.2,188.7' fill='%235fe0d3' fill-opacity='0.45'/%3E%3Cpolygon points='127.0,90.0 120.9,90.9 120.0,97.0 119.1,90.9 113.0,90.0 119.1,89.1 120.0,83.0 120.9,89.1' fill='%23fff4dc' fill-opacity='0.4'/%3E%3Cpolygon points='233.0,215.0 226.0,216.0 225.0,223.0 224.0,216.0 217.0,215.0 224.0,214.0 225.0,207.0 226.0,214.0' fill='%23f5c84c' fill-opacity='0.4'/%3E%3Cpath transform='translate(120 40) rotate(-15) scale(1.3)' d='M-20 6 C-14 -10 -2 -14 0 -14 C2 -14 14 -10 20 6 C14 0 6 -4 0 -4 C-6 -4 -14 0 -20 6 Z' fill='%235fe0d3' fill-opacity='0.35'/%3E%3Cpath transform='translate(30 120) rotate(25) scale(1.1)' d='M-20 6 C-14 -10 -2 -14 0 -14 C2 -14 14 -10 20 6 C14 0 6 -4 0 -4 C-6 -4 -14 0 -20 6 Z' fill='%23f58bb5' fill-opacity='0.35'/%3E%3Cpath transform='translate(150 215) rotate(170) scale(1.2)' d='M-20 6 C-14 -10 -2 -14 0 -14 C2 -14 14 -10 20 6 C14 0 6 -4 0 -4 C-6 -4 -14 0 -20 6 Z' fill='%23f5c84c' fill-opacity='0.3'/%3E%3Cpath transform='translate(210 100) rotate(80) scale(1.0)' d='M-20 6 C-14 -10 -2 -14 0 -14 C2 -14 14 -10 20 6 C14 0 6 -4 0 -4 C-6 -4 -14 0 -20 6 Z' fill='%23fff4dc' fill-opacity='0.22'/%3E%3Ccircle cx='95' cy='150' r='2.4' fill='%23fff4dc' fill-opacity='.35'/%3E%3Ccircle cx='100' cy='160' r='2.4' fill='%23fff4dc' fill-opacity='.35'/%3E%3Ccircle cx='110' cy='154' r='2.4' fill='%23fff4dc' fill-opacity='.35'/%3E%3Ccircle cx='20' cy='20' r='2.4' fill='%23fff4dc' fill-opacity='.35'/%3E%3Ccircle cx='230' cy='170' r='2.4' fill='%23fff4dc' fill-opacity='.35'/%3E%3Ccircle cx='60' cy='100' r='2.4' fill='%23fff4dc' fill-opacity='.35'/%3E%3C/svg%3E");
+  --drift-dirty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23eceee9'/%3E%3Cstop offset='.75' stop-color='%23eceee9'/%3E%3Cstop offset='1' stop-color='%239da39c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 13 Q3.8 4.6 7.7 6.3 Q12.0 2.9 16.3 6.6 Q21.4 0.4 26.6 3.4 Q29.7 1.1 32.7 8.0 Q36.6 2.8 40.5 4.4 Q47.0 0.7 53.5 5.8 Q59.4 3.1 65.4 5.9 Q70.6 0.6 75.8 3.9 Q81.1 0.2 86.3 8.2 Q91.1 4.2 95.9 7.4 Q98.0 3.6 100.0 13.0 L100 14 Q97.5 15.2 95.0 14 Q92.4 15.2 89.8 14 Q86.1 16.9 82.4 14 Q80.4 15.2 78.3 14 Q75.7 15.2 73.1 14 Q70.9 15.2 68.6 14 Q66.2 18.4 63.7 14 Q60.7 15.2 57.8 14 Q54.6 15.2 51.4 14 Q47.7 15.2 44.1 14 Q40.9 19.3 37.7 14 Q33.8 15.2 29.9 14 Q27.0 15.2 24.1 14 Q22.0 15.2 20.0 14 Q17.1 16.7 14.1 14 Q10.5 15.2 6.9 14 Q5.2 15.2 3.4 14 Q1.7 17.5 0.0 14 Z' fill='url(%23s)'/%3E%3C/svg%3E");
+  --drift-clean: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.75' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23c4d8e4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 13 Q3.8 5.7 7.6 8.8 Q11.0 4.8 14.5 7.2 Q17.8 1.3 21.1 4.5 Q27.6 1.9 34.1 4.3 Q39.3 1.0 44.6 5.8 Q49.1 3.0 53.7 6.0 Q57.4 2.8 61.1 8.0 Q64.4 0.7 67.7 4.4 Q70.8 1.5 73.8 4.6 Q78.3 2.7 82.7 8.4 Q87.0 2.0 91.3 3.7 Q95.3 -0.2 99.2 8.9 Q99.6 6.2 100.0 13.0 L100 14 Q98.0 15.2 96.0 14 Q93.1 15.2 90.1 14 Q86.4 17.7 82.7 14 Q79.0 19.0 75.3 14 Q73.6 15.2 71.9 14 Q68.6 15.2 65.3 14 Q61.7 15.2 58.1 14 Q56.1 18.2 54.1 14 Q51.4 19.5 48.6 14 Q45.8 15.2 43.1 14 Q41.0 16.5 39.0 14 Q36.6 17.9 34.2 14 Q31.8 15.2 29.3 14 Q25.6 17.8 21.9 14 Q20.0 15.2 18.1 14 Q14.1 19.0 10.2 14 Q7.9 19.0 5.7 14 Q3.3 17.9 1.0 14 Q0.5 15.2 0.0 14 Z' fill='url(%23s)'/%3E%3C/svg%3E");
+  --holly: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath d='M30 22 C22 10 10 12 2 6 C6 12 4 16 9 18 C6 22 10 26 14 24 C14 30 20 30 22 27 C24 30 29 28 30 22 Z' fill='%232e7445'/%3E%3Cpath d='M30 22 C38 10 50 12 58 6 C54 12 56 16 51 18 C54 22 50 26 46 24 C46 30 40 30 38 27 C36 30 31 28 30 22 Z' fill='%23246038'/%3E%3Cpath d='M30 22 C22 16 12 14 4 8 M30 22 C38 16 48 14 56 8' stroke='%2318452a' stroke-width='1' fill='none'/%3E%3Ccircle cx='27' cy='25' r='4.2' fill='%23c41e30'/%3E%3Ccircle cx='34' cy='26' r='4' fill='%23d9283a'/%3E%3Ccircle cx='30' cy='31' r='3.8' fill='%23a8172a'/%3E%3Ccircle cx='26' cy='23.6' r='1.2' fill='%23fff' fill-opacity='.6'/%3E%3Ccircle cx='33' cy='24.6' r='1.1' fill='%23fff' fill-opacity='.6'/%3E%3C/svg%3E");
+  --bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -10 32 34'%3E%3Cpath d='M0 0 C-4 6 -6 14 -9 20 L-5 19 L-3 23 C-1 15 0 8 0 0 Z' fill='%238e1020'/%3E%3Cpath d='M0 0 C4 6 6 14 9 20 L5 19 L3 23 C1 15 0 8 0 0 Z' fill='%238e1020'/%3E%3Cpath d='M0 0 C-6 -9 -15 -9 -14 -2 C-13 4 -6 3 0 0 Z' fill='%23c41e30'/%3E%3Cpath d='M0 0 C6 -9 15 -9 14 -2 C13 4 6 3 0 0 Z' fill='%23c41e30'/%3E%3Cellipse cx='0' cy='0' rx='3' ry='2.6' fill='%238e1020'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Shared by every theme
+   ========================================================================== */
+
+#wall .head,
+#wall .menu,
+#wall .foot {
+  position: relative;
+  z-index: 3;
+}
+
+.decor-back,
+.snow,
+.lights {
+  position: absolute;
+  pointer-events: none;
+}
+
+.decor-back {
+  inset: 0;
+  z-index: 1;
+}
+
+.lights {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.2em;
+  z-index: 2;
+}
+
+.lights svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#wall[data-theme="wasteland"],
+#wall[data-theme="atomic"],
+#wall[data-theme="classic"] {
+  padding-top: max(3.3em, env(safe-area-inset-top));
+}
+
+#wall[data-theme="wasteland"] .menu,
+#wall[data-theme="classic"] .menu {
+  padding-top: .9em;
+}
+
+.head-side.left {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.corner {
+  display: block;
+  flex: none;
+  filter: drop-shadow(0 .2em .3em rgba(0, 0, 0, .55));
+}
+
+.corner-tire { width: 6.6em; height: 6.6em; margin: -.4em 0 0 .3em; transform: rotate(-6deg); }
+.corner-tree { width: 5.4em; height: 7.6em; margin: -.9em 0 0 .8em; }
+.corner-wreath { width: 6.6em; height: 6.6em; margin: -.4em 0 0 .3em; }
+
+/* Santa hat perched on the first letter */
+.tile .hat {
+  position: absolute;
+  top: -.5em;
+  left: -.32em;
+  width: .95em;
+  height: .78em;
+  transform: rotate(-16deg);
+  filter: drop-shadow(0 .03em .05em rgba(0, 0, 0, .5));
+  z-index: 2;
+}
+
+/* Bulbs */
+.lights .bulb.dead { opacity: .9; }
+.lights .bulb.flicker { animation: flicker 7s infinite steps(1, end); }
+.lights .bulb.twinkle { animation: twinkle 4s ease-in-out infinite; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
+/* Falling snow, drawn behind the signs */
+.snow {
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.snow::before,
+.snow::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  will-change: transform;
+}
+
+.snow::before {
+  top: -14em;
+  background: var(--flakes-far) 0 0 / 14em 14em;
+  animation: snow-far 46s linear infinite;
+  opacity: .75;
+}
+
+.snow::after {
+  top: -22em;
+  background: var(--flakes-near) 0 0 / 22em 22em;
+  animation: snow-near 30s linear infinite;
+  opacity: .8;
+}
+
+@keyframes snow-far { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 14em, 0); } }
+@keyframes snow-near { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 22em, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .snow::before,
+  .snow::after,
+  .lights .bulb { animation: none; }
+}
+
+/* Snow piled on top of each sign */
+#wall[data-theme="wasteland"] .sign::before,
+#wall[data-theme="classic"] .sign::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  left: -.25em;
+  right: -.25em;
+  top: -.62em;
+  height: .95em;
+  background: var(--drift-clean) 0 0 / 100% 100% no-repeat;
+  filter: drop-shadow(0 .06em .06em rgba(0, 0, 0, .25));
+  pointer-events: none;
+}
+
+#wall[data-theme="wasteland"] .sign::before {
+  background-image: var(--drift-dirty);
+}
+
+/* ==========================================================================
+   Wasteland Christmas: the scrapyard, decked out with whatever survived
+   ========================================================================== */
+
+#wall[data-theme="wasteland"] .decor-back {
+  background:
+    radial-gradient(ellipse at 50% 115%, rgba(110, 255, 120, .13), transparent 55%),
+    radial-gradient(ellipse at 0 0, rgba(225, 238, 246, .3), transparent 30%),
+    radial-gradient(ellipse at 100% 0, rgba(225, 238, 246, .26), transparent 28%),
+    radial-gradient(ellipse at 0 100%, rgba(225, 238, 246, .22), transparent 26%),
+    radial-gradient(ellipse at 100% 100%, rgba(225, 238, 246, .22), transparent 26%),
+    linear-gradient(rgba(60, 100, 130, .14), rgba(60, 100, 130, .14));
+}
+
+#wall[data-theme="wasteland"] .snow::before { opacity: .55; }
+#wall[data-theme="wasteland"] .snow::after { opacity: .6; filter: sepia(.25); }
+
+/* A dusting of snow on the salvaged letters */
+#wall[data-theme="wasteland"] .tile:not(.t-spray)::before {
+  content: '';
+  position: absolute;
+  left: -.04em;
+  right: -.04em;
+  top: -.13em;
+  height: .2em;
+  background: var(--drift-dirty) 0 0 / 100% 100% no-repeat;
+  z-index: 1;
+}
+
+#wall[data-theme="wasteland"] .neon,
+#wall[data-theme="classic"] .neon {
+  color: #ffe0d6;
+}
+
+#wall[data-theme="wasteland"] .neon .n1,
+#wall[data-theme="classic"] .neon .n1 {
+  color: #e2ffe6;
+  text-shadow:
+    0 0 .04em #fff,
+    0 0 .12em #3dff6e,
+    0 0 .3em #19e04b,
+    0 0 .65em #0fbf3a;
+}
+
+/* ==========================================================================
+   Atomic Christmas: a 1950s holiday, before the bombs
+   ========================================================================== */
+
+#wall[data-theme="atomic"] {
+  background-color: #0d4448;
+  background-image:
+    radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0, 0, 0, .55) 100%),
+    var(--atomic-paper),
+    var(--noise),
+    linear-gradient(165deg, #12575b, #0b3b3f);
+  background-size: auto, 15em 15em, 9em 9em, auto;
+}
+
+#wall[data-theme="atomic"] .decor-back {
+  background: radial-gradient(ellipse at 8% 4%, rgba(255, 126, 182, .22), transparent 30%);
+}
+
+/* Glass ornaments for the bar name */
+.t-orn {
+  width: 1.18em;
+  height: 1.18em;
+  min-width: 0;
+  padding: 0;
+  margin-top: .2em;
+  border-radius: 50%;
+  font-family: 'Righteous', sans-serif;
+  color: #fff;
+  text-shadow: 0 .03em .05em rgba(0, 0, 0, .35);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .95) 0 .05em, rgba(255, 255, 255, .4) .13em, transparent .36em),
+    radial-gradient(circle at 50% 45%, var(--c1), var(--c2) 62%, var(--c3));
+  box-shadow: inset -.06em -.09em .16em rgba(0, 0, 0, .3), 0 .08em .16em rgba(0, 0, 0, .55);
+}
+
+.t-orn .ch { font-size: .78em; }
+
+.t-orn::before {
+  content: '';
+  position: absolute;
+  top: -.12em;
+  left: 50%;
+  width: .32em;
+  height: .17em;
+  transform: translateX(-50%);
+  border-radius: .04em;
+  background: linear-gradient(90deg, #7f878b, #f4f6f7 45%, #9aa1a5);
+}
+
+.t-orn::after {
+  content: '';
+  position: absolute;
+  top: -.25em;
+  left: 50%;
+  width: .13em;
+  height: .13em;
+  transform: translateX(-50%);
+  border: .025em solid #c9d1d4;
+  border-radius: 50%;
+}
+
+.t-orn-pink { --c1: #ffb3d4; --c2: #ef5d9f; --c3: #a3265f; }
+.t-orn-aqua { --c1: #a6f6ee; --c2: #2fc4b6; --c3: #0f7a72; }
+.t-orn-gold { --c1: #ffe9a3; --c2: #e9b62c; --c3: #976d0c; color: #4a2c00; text-shadow: none; }
+.t-orn-silver { --c1: #ffffff; --c2: #c6cfd4; --c3: #77838a; color: #c2334a; text-shadow: none; }
+.t-orn-red { --c1: #ff9b8f; --c2: #da2a3f; --c3: #861021; }
+.t-orn-lime { --c1: #ecffb0; --c2: #9fd23d; --c3: #557d16; color: #213d00; text-shadow: none; }
+.t-orn-blue { --c1: #bcd2ff; --c2: #5080ea; --c3: #233f99; }
+
+#wall[data-theme="atomic"] .tagline {
+  font-family: 'Yellowtail', cursive;
+  font-size: 1.35em;
+  padding: .12em 1.1em .1em;
+  color: #d6336c;
+  background: #fff4dc;
+  border-radius: 999px;
+  clip-path: none;
+  box-shadow: 0 0 0 .08em #fff4dc, 0 0 0 .16em #3fb7ad, 0 .2em .4em rgba(0, 0, 0, .4);
+  transform: rotate(-2deg);
+}
+
+#wall[data-theme="atomic"] .neon .n0 {
+  color: #ffe1ef;
+  text-shadow: 0 0 .04em #fff, 0 0 .12em #ff4fa3, 0 0 .3em #ff2d8f, 0 0 .65em #e0157a;
+}
+
+#wall[data-theme="atomic"] .neon .n1 {
+  color: #dcfffb;
+  text-shadow: 0 0 .04em #fff, 0 0 .12em #35f2e2, 0 0 .3em #12d6c4, 0 0 .65em #0bb3a4;
+}
+
+#wall[data-theme="atomic"] .foot {
+  font-family: 'Righteous', sans-serif;
+  font-weight: normal;
+  color: #9ff3ea;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Clean paint, no rust or chips */
+#wall[data-theme="atomic"] .sign h2,
+#wall[data-theme="atomic"] .sign .item,
+#wall[data-theme="classic"] .sign h2,
+#wall[data-theme="classic"] .s-chalk .item {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+#wall[data-theme="atomic"] .tape,
+#wall[data-theme="classic"] .tape { display: none; }
+
+#wall[data-theme="atomic"] .sign h2 {
+  font-family: 'Yellowtail', cursive;
+  text-transform: none;
+  letter-spacing: .01em;
+  font-size: 2.15em;
+  text-align: center;
+}
+
+#wall[data-theme="atomic"] .sign .note { text-align: center; }
+#wall[data-theme="atomic"] .sign .iname { font-family: 'Righteous', sans-serif; font-weight: normal; }
+#wall[data-theme="atomic"] .sign .desc { font-family: 'Oswald', sans-serif; font-weight: 400; }
+
+/* Rusted metal becomes cherry lacquer with chrome trim */
+#wall[data-theme="atomic"] .s-rust {
+  color: #fff4dc;
+  border-radius: .6em;
+  padding: 1em 1.4em .9em;
+  background:
+    radial-gradient(ellipse at 30% -10%, rgba(255, 255, 255, .3), transparent 55%),
+    linear-gradient(170deg, #e2484a, #b3222c);
+  box-shadow: inset 0 0 0 .16em #f2f5f6, inset 0 0 0 .24em #8f9ba0, inset 0 0 0 .3em #f2f5f6, var(--shadow);
+}
+#wall[data-theme="atomic"] .s-rust h2 { color: #fff4dc; text-shadow: .05em .05em 0 #7a1219; }
+#wall[data-theme="atomic"] .s-rust .desc { color: #ffdcd2; }
+#wall[data-theme="atomic"] .s-rust .price,
+#wall[data-theme="atomic"] .s-rust .star { color: #ffd96b; }
+#wall[data-theme="atomic"] .s-rust .item + .item { border-top: .06em dotted rgba(255, 255, 255, .35); }
+
+/* Painted wood becomes a knotty-pine rec room */
+#wall[data-theme="atomic"] .s-wood {
+  color: #3a2210;
+  border-radius: .3em;
+  background:
+    radial-gradient(ellipse at 22% 30%, rgba(90, 45, 10, .5) 0 .25em, transparent .5em),
+    radial-gradient(ellipse at 78% 72%, rgba(90, 45, 10, .45) 0 .2em, transparent .45em),
+    var(--grain) 0 0 / 16em 5em,
+    linear-gradient(#dba466, #bf8448);
+  box-shadow: inset 0 0 0 .14em #7a4a22, var(--shadow);
+}
+#wall[data-theme="atomic"] .s-wood h2 { color: #b3222c; font-size: 2.15em; }
+#wall[data-theme="atomic"] .s-wood .iname { font-family: 'Righteous', sans-serif; }
+#wall[data-theme="atomic"] .s-wood .desc { color: #5a3a1e; }
+#wall[data-theme="atomic"] .s-wood .price,
+#wall[data-theme="atomic"] .s-wood .star { color: #b3222c; }
+
+/* Enamel becomes cream with turquoise trim */
+#wall[data-theme="atomic"] .s-enamel {
+  color: #1f4a4e;
+  border: .26em solid #3fb7ad;
+  border-radius: .8em;
+  background: linear-gradient(170deg, #fff8e8, #f4e6c6);
+  box-shadow: inset 0 0 0 .14em #fff8e8, inset 0 0 0 .21em #e0574f, var(--shadow);
+}
+#wall[data-theme="atomic"] .s-enamel h2 { color: #e0574f; font-size: 2.15em; }
+#wall[data-theme="atomic"] .s-enamel .note { font-family: 'Oswald', sans-serif; }
+#wall[data-theme="atomic"] .s-enamel .desc { color: #4d5b5c; }
+#wall[data-theme="atomic"] .s-enamel .price,
+#wall[data-theme="atomic"] .s-enamel .star { color: #e0574f; }
+#wall[data-theme="atomic"] .s-enamel .item + .item { border-top: .06em dashed rgba(31, 74, 78, .3); }
+
+/* Hazard stripes become peppermint */
+#wall[data-theme="atomic"] .s-caution {
+  color: #6e1020;
+  border: .5em solid transparent;
+  border-radius: .5em;
+  background:
+    linear-gradient(#fff9f2, #ffeef0) padding-box,
+    repeating-linear-gradient(-45deg, #e8384f 0 .5em, #fff 0 1em) border-box;
+}
+#wall[data-theme="atomic"] .s-caution h2 { color: #d72d43; }
+#wall[data-theme="atomic"] .s-caution .note { font-family: 'Righteous', sans-serif; font-weight: normal; color: #2a9a90; }
+#wall[data-theme="atomic"] .s-caution .desc { color: #8a3a44; }
+#wall[data-theme="atomic"] .s-caution .price,
+#wall[data-theme="atomic"] .s-caution .star { color: #d72d43; }
+
+/* Cardboard becomes a mint greeting card */
+#wall[data-theme="atomic"] .s-cardboard {
+  color: #1d4a43;
+  border-radius: .3em;
+  background: linear-gradient(175deg, #e3f7ed, #c9ecdb);
+  box-shadow: inset 0 0 0 .14em #fff, inset 0 0 0 .22em #f58bb5, var(--shadow);
+}
+#wall[data-theme="atomic"] .s-cardboard h2 { color: #d6336c; }
+#wall[data-theme="atomic"] .s-cardboard .iname,
+#wall[data-theme="atomic"] .s-cardboard .price { font-family: 'Righteous', sans-serif; text-transform: uppercase; font-size: 1.12em; }
+#wall[data-theme="atomic"] .s-cardboard .note,
+#wall[data-theme="atomic"] .s-cardboard .desc { font-family: 'Oswald', sans-serif; font-size: .84em; color: #2e5a52; }
+#wall[data-theme="atomic"] .s-cardboard .star { color: #d6336c; }
+
+/* Chalkboard becomes a felt letterboard */
+#wall[data-theme="atomic"] .s-chalk {
+  color: #f5f5f5;
+  border: .4em solid #c3ccd0;
+  border-radius: .2em;
+  text-shadow: none;
+  background: repeating-linear-gradient(180deg, #151515 0 .09em, #242424 .09em .16em);
+  box-shadow: inset 0 0 0 .06em #7d878c, var(--shadow);
+}
+#wall[data-theme="atomic"] .s-chalk h2 { font-family: 'Oswald', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: 1.6em; }
+#wall[data-theme="atomic"] .s-chalk .iname { font-family: 'Oswald', sans-serif; font-weight: 500; }
+#wall[data-theme="atomic"] .s-chalk .note,
+#wall[data-theme="atomic"] .s-chalk .desc { color: #cfcfcf; }
+#wall[data-theme="atomic"] .s-chalk .price,
+#wall[data-theme="atomic"] .s-chalk .star { color: #fff; }
+
+/* The diner sign goes pink so it stands out on the teal wall */
+#wall[data-theme="atomic"] .s-diner {
+  color: #4a1338;
+  border-color: #f4f6f7;
+  background: linear-gradient(170deg, #f9b3cf, #ee86b0);
+}
+#wall[data-theme="atomic"] .s-diner h2 { font-family: 'Shrikhand', cursive; font-size: 1.85em; color: #fff; text-shadow: .06em .06em 0 #2fb6aa; }
+#wall[data-theme="atomic"] .s-diner .desc { color: #6a2a55; }
+#wall[data-theme="atomic"] .s-diner .price,
+#wall[data-theme="atomic"] .s-diner .star { color: #fff; }
+
+/* ==========================================================================
+   Classic Christmas: cozy, red and green, no wasteland
+   ========================================================================== */
+
+#wall[data-theme="classic"] {
+  background-color: #133222;
+  background-image:
+    radial-gradient(ellipse at 50% 42%, transparent 35%, rgba(0, 0, 0, .6) 100%),
+    radial-gradient(circle at 12% 30%, rgba(255, 214, 140, .2) 0 1.4em, transparent 2.2em),
+    radial-gradient(circle at 88% 22%, rgba(255, 120, 100, .16) 0 1.8em, transparent 2.8em),
+    radial-gradient(circle at 70% 78%, rgba(255, 214, 140, .14) 0 2.2em, transparent 3.4em),
+    radial-gradient(circle at 30% 85%, rgba(255, 214, 140, .12) 0 1.6em, transparent 2.6em),
+    radial-gradient(circle at 52% 18%, rgba(255, 214, 140, .1) 0 1.2em, transparent 2em),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .025) 0 .1em, transparent .1em .5em),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, .06) 0 .1em, transparent .1em .5em),
+    var(--noise),
+    linear-gradient(160deg, #1b4430, #0f2a1c);
+  background-size: auto, auto, auto, auto, auto, auto, auto, auto, 9em 9em, auto;
+}
+
+/* Holiday-craft letters for the bar name */
+.t-ginger {
+  font-family: 'Mountains of Christmas', 'Kalam', cursive;
+  font-weight: 700;
+  color: #fffaf0;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .18), transparent 60%), linear-gradient(#b8743a, #8f5226);
+  border-radius: .22em;
+  outline: .045em dashed #fffaf0;
+  outline-offset: -.12em;
+}
+.t-knit {
+  font-family: 'Alfa Slab One', serif;
+  color: #fff;
+  background:
+    repeating-linear-gradient(60deg, rgba(0, 0, 0, .14) 0 .045em, transparent .045em .11em),
+    repeating-linear-gradient(-60deg, rgba(255, 255, 255, .09) 0 .045em, transparent .045em .11em),
+    #c62832;
+  border-top: .09em solid #fff;
+  border-bottom: .09em solid #fff;
+  border-radius: .05em;
+}
+.t-candy {
+  font-family: 'Bungee', sans-serif;
+  color: #d6283a;
+  border: .09em solid transparent;
+  border-radius: .1em;
+  background:
+    linear-gradient(#fffdf8, #fff2ee) padding-box,
+    repeating-linear-gradient(45deg, #d6283a 0 .08em, #fff .08em .16em) border-box;
+}
+.t-gold {
+  font-family: 'Alfa Slab One', serif;
+  color: #7a1018;
+  background: linear-gradient(135deg, #fbe7a4, #d4a73a 42%, #f7da82 58%, #b07e1f);
+  border-radius: .08em;
+}
+.t-felt {
+  font-family: 'Mountains of Christmas', 'Kalam', cursive;
+  font-weight: 700;
+  color: #fff2d6;
+  text-shadow: .04em .04em 0 #9c1422;
+  background: var(--noise) 0 0 / 3em 3em, #2f6b3a;
+  border-radius: .12em;
+  outline: .04em dashed #f3d27a;
+  outline-offset: -.11em;
+}
+.t-wrap {
+  font-family: 'Rye', serif;
+  color: #fff;
+  text-shadow: 0 0 .08em #6e0f15, 0 .03em .03em #6e0f15;
+  background:
+    radial-gradient(circle, #f2c14e 0 .04em, transparent .05em) 0 0 / .3em .3em,
+    #b3162a;
+  border-radius: .04em;
+}
+.t-snowcard {
+  font-family: 'Alfa Slab One', serif;
+  color: #1f6b3a;
+  background: radial-gradient(circle at 70% 20%, #fff, #e3eef4);
+  border-radius: .1em;
+}
+.t-plaid {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  color: #b51f2a;
+  background:
+    repeating-linear-gradient(90deg, rgba(14, 50, 26, .55) 0 .13em, transparent .13em .36em),
+    repeating-linear-gradient(0deg, rgba(14, 50, 26, .55) 0 .13em, transparent .13em .36em),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .16) 0 .02em, transparent .02em .18em),
+    #b51f2a;
+  border-radius: .04em;
+}
+.t-plaid .ch {
+  padding: 0 .1em;
+  background: #fff4dc;
+  border-radius: .08em;
+}
+
+#wall[data-theme="classic"] .tagline {
+  font-family: 'Mountains of Christmas', 'Kalam', cursive;
+  font-weight: 700;
+  font-size: 1.25em;
+  color: #fff1d6;
+  padding: .14em 1.6em .1em;
+  background: linear-gradient(#cf2235, #8e1020);
+  clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%);
+  transform: rotate(-1deg);
+  text-shadow: 0 .05em 0 rgba(0, 0, 0, .3);
+}
+
+#wall[data-theme="classic"] .neon {
+  font-family: 'Mountains of Christmas', 'Kalam', cursive;
+  font-weight: 700;
+  font-size: 2em;
+  padding: .1em .4em .02em;
+}
+
+#wall[data-theme="classic"] .foot {
+  font-family: 'Mountains of Christmas', 'Kalam', cursive;
+  font-weight: 700;
+  font-size: 1.25em;
+  letter-spacing: .04em;
+  text-transform: none;
+  color: #f3d27a;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+#wall[data-theme="classic"] .sign h2 {
+  font-family: 'Mountains of Christmas', 'Kalam', cursive;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: .01em;
+  font-size: 2.15em;
+}
+#wall[data-theme="classic"] .sign .desc { font-family: 'Kalam', cursive; }
+
+/* Holly sprig in a top corner of some signs */
+#wall[data-theme="classic"] .s-enamel::after,
+#wall[data-theme="classic"] .s-chalk::after,
+#wall[data-theme="classic"] .s-wood::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  top: -.4em;
+  left: -.7em;
+  width: 3em;
+  height: 2em;
+  background: var(--holly) 0 0 / contain no-repeat;
+  transform: rotate(-24deg);
+  filter: drop-shadow(0 .08em .08em rgba(0, 0, 0, .4));
+}
+#wall[data-theme="classic"] .s-wood::after { left: auto; right: -.7em; transform: rotate(22deg) scaleX(-1); }
+
+/* Rusted metal becomes red velvet with gold trim */
+#wall[data-theme="classic"] .s-rust {
+  color: #fff1d6;
+  border-radius: .35em;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, .16), transparent 60%),
+    var(--noise) 0 0 / 6em 6em,
+    linear-gradient(165deg, #a8192b, #6f0e1a);
+  box-shadow: inset 0 0 0 .2em #6f0e1a, inset 0 0 0 .27em #d9b45a, var(--shadow);
+}
+#wall[data-theme="classic"] .s-rust h2 { color: #f3d27a; text-align: center; }
+#wall[data-theme="classic"] .s-rust .desc { color: #f6dcc0; }
+#wall[data-theme="classic"] .s-rust .price,
+#wall[data-theme="classic"] .s-rust .star { color: #f3d27a; }
+#wall[data-theme="classic"] .s-rust .item + .item { border-top: .06em dotted rgba(243, 210, 122, .35); }
+
+/* Painted wood becomes fresh pine */
+#wall[data-theme="classic"] .s-wood {
+  color: #3b2312;
+  background:
+    var(--nail) .45em .55em / .45em .45em no-repeat,
+    var(--nail) left .45em bottom .55em / .45em .45em no-repeat,
+    var(--nail) right .45em bottom .55em / .45em .45em no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 2.3em, rgba(90, 50, 20, .35) 2.3em 2.38em, transparent 2.38em 2.5em),
+    var(--grain) 0 0 / 16em 5em,
+    linear-gradient(180deg, #d6aa72, #bd8d55);
+}
+#wall[data-theme="classic"] .s-wood h2 { color: #8e1020; }
+#wall[data-theme="classic"] .s-wood .desc { color: #5a3a1e; }
+#wall[data-theme="classic"] .s-wood .price,
+#wall[data-theme="classic"] .s-wood .star { color: #8e1020; }
+
+/* Enamel becomes a Christmas card */
+#wall[data-theme="classic"] .s-enamel {
+  color: #1f4a2c;
+  border: .22em solid #b3162a;
+  border-radius: .4em;
+  background: linear-gradient(170deg, #fffaf0, #f3e9d3);
+  box-shadow: inset 0 0 0 .14em #fffaf0, inset 0 0 0 .2em #1f6b3a, inset 0 0 0 .26em #fffaf0, inset 0 0 0 .3em #d4a73a, var(--shadow);
+}
+#wall[data-theme="classic"] .s-enamel h2 { color: #b3162a; }
+#wall[data-theme="classic"] .s-enamel .note { font-family: 'Kalam', cursive; }
+#wall[data-theme="classic"] .s-enamel .desc { color: #3d4a3f; }
+#wall[data-theme="classic"] .s-enamel .price,
+#wall[data-theme="classic"] .s-enamel .star { color: #b3162a; }
+#wall[data-theme="classic"] .s-enamel .item + .item { border-top: .06em dashed rgba(31, 74, 44, .3); }
+
+/* Hazard stripes become a candy cane */
+#wall[data-theme="classic"] .s-caution {
+  color: #4a0d16;
+  border-radius: .3em;
+  background:
+    linear-gradient(#fffdf8, #fff1ec) padding-box,
+    repeating-linear-gradient(-45deg, #d6283a 0 .55em, #fff .55em 1.1em) border-box;
+}
+#wall[data-theme="classic"] .s-caution h2 { color: #c41e30; }
+#wall[data-theme="classic"] .s-caution .note { font-family: 'Kalam', cursive; font-weight: 700; text-transform: none; letter-spacing: 0; color: #1f6b3a; }
+#wall[data-theme="classic"] .s-caution .desc { color: #6a2a30; }
+#wall[data-theme="classic"] .s-caution .price,
+#wall[data-theme="classic"] .s-caution .star { color: #c41e30; }
+
+/* Cardboard becomes a kraft gift tag with a bow */
+#wall[data-theme="classic"] .s-cardboard {
+  color: #3a2414;
+  border-radius: .3em;
+  background:
+    linear-gradient(90deg, transparent calc(50% - .35em), rgba(196, 30, 48, .9) calc(50% - .35em) calc(50% + .35em), transparent calc(50% + .35em)),
+    var(--noise) 0 0 / 7em 7em,
+    linear-gradient(175deg, #dcbc8c, #c9a26d);
+}
+#wall[data-theme="classic"] .s-cardboard::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  top: -1em;
+  left: 50%;
+  width: 2.6em;
+  height: 2.6em;
+  transform: translateX(-50%);
+  background: var(--bow) 50% 0 / contain no-repeat;
+  filter: drop-shadow(0 .08em .08em rgba(0, 0, 0, .4));
+}
+#wall[data-theme="classic"] .s-cardboard h2 { color: #9c1422; padding-top: .3em; }
+#wall[data-theme="classic"] .s-cardboard .star { color: #9c1422; }
+
+/* Chalkboard keeps its frame and gets a holly sprig */
+#wall[data-theme="classic"] .s-chalk .price,
+#wall[data-theme="classic"] .s-chalk .star { color: #f3d27a; }
+#wall[data-theme="classic"] .s-chalk h2 { color: #fff; text-shadow: 0 0 .06em rgba(255, 255, 255, .4), .05em .05em 0 rgba(196, 30, 48, .7); }
+
+/* The diner sign becomes evergreen felt with gold stitching */
+#wall[data-theme="classic"] .s-diner {
+  color: #fff3da;
+  border: none;
+  border-radius: .45em;
+  outline: .1em dashed #f3d27a;
+  outline-offset: -.5em;
+  background: var(--noise) 0 0 / 8em 8em, linear-gradient(170deg, #2b6c3e, #1c4d2b);
+  box-shadow: var(--shadow);
+}
+#wall[data-theme="classic"] .s-diner h2 { text-shadow: .05em .05em 0 #9c1422; }
+#wall[data-theme="classic"] .s-diner .desc { color: #d8eadb; }
+#wall[data-theme="classic"] .s-diner .price,
+#wall[data-theme="classic"] .s-diner .star { color: #f3d27a; }
+
+/* Red glass ornaments in place of bottle caps */
+#wall[data-theme="classic"] .orn-icon { width: 1.05em; height: 1.05em; }

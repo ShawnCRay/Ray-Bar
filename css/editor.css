@@ -297,6 +297,8 @@ select {
 }
 .seg input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .seg.small span { min-height: 36px; padding: 0 12px; font-size: 14px; }
+.seg.is-off { opacity: .45; }
+.theme-note { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
 
 /* Toggle switch */
 .switch {

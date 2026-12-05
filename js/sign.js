@@ -8,6 +8,7 @@
   'use strict';
 
   var RB = window.RayBar;
+  var TH = window.RayBarThemes;
   var params = new URLSearchParams(window.location.search);
   var isPreview = params.has('preview');
 
@@ -68,10 +69,9 @@
 
   /* ---------- Pieces of the wall ---------- */
 
-  var TILE_STYLES = ['marquee', 'rust', 'enamel', 'wood', 'caution', 'cardboard', 'diner', 'letterboard', 'spray', 'chalk'];
-
   /* The bar name, one mismatched salvaged letter at a time. */
-  function renderName(name) {
+  function renderName(name, theme) {
+    var styles = TH.tileDeck(theme);
     var h1 = el('h1', 'name');
     h1.setAttribute('aria-label', name);
     var rand = seeded(hash(name.toUpperCase()));
@@ -81,7 +81,7 @@
     // Deal plate styles from a shuffled deck so neighbours never match.
     function nextStyle() {
       if (!deck.length) {
-        deck = TILE_STYLES.slice();
+        deck = styles.slice();
         for (var i = deck.length - 1; i > 0; i--) {
           var j = Math.floor(rand() * (i + 1));
           var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
@@ -92,16 +92,21 @@
       return last;
     }
 
+    var first = true;
     name.toUpperCase().trim().split(/\s+/).forEach(function (wordText) {
       if (!wordText) return;
       var word = el('span', 'word');
       Array.from(wordText).forEach(function (ch) {
-        var tile = el('span', 'tile t-' + nextStyle());
+        var tile = el('span', 'tile t-' + nextStyle().split(' ').join(' t-'));
         tile.setAttribute('aria-hidden', 'true');
         tile.style.setProperty('--rot', tilt(rand, 2.5, 8).toFixed(1) + 'deg');
         tile.style.setProperty('--dy', between(rand, -0.09, 0.09).toFixed(2) + 'em');
         tile.style.fontSize = between(rand, 0.84, 1.06).toFixed(2) + 'em';
         tile.appendChild(el('span', 'ch', ch));
+        // A Santa hat on the first letter, in the themes that have one.
+        var hat = first ? TH.santaHat(theme) : null;
+        if (hat) tile.appendChild(hat);
+        first = false;
         word.appendChild(tile);
       });
       h1.appendChild(word);
@@ -119,8 +124,11 @@
     for (var guard = 0; dead >= 0 && /\s/.test(chars[dead]) && guard < chars.length; guard++) {
       dead = (dead + 1) % chars.length;
     }
+    var lit = 0;
     chars.forEach(function (ch, i) {
-      var span = el('span', i === dead ? 'dead' : null, ch);
+      // Alternate tube colors letter by letter (the theme CSS decides the colors).
+      var tube = /\s/.test(ch) ? '' : 'n' + (lit++ % 2);
+      var span = el('span', (tube + (i === dead ? ' dead' : '')).trim() || null, ch);
       span.setAttribute('aria-hidden', 'true');
       box.appendChild(span);
     });
@@ -160,13 +168,14 @@
     return svg;
   }
 
-  function renderPrice(price) {
+  function renderPrice(price, theme) {
     var text = price.trim();
     var wrap = el('span', 'price');
     if (/^\d+([.,]\d+)?$/.test(text)) {
-      wrap.setAttribute('aria-label', text + ' caps');
+      var icon = TH.priceIcon(theme);
+      wrap.setAttribute('aria-label', text + (icon ? '' : ' caps'));
       wrap.appendChild(el('span', null, text));
-      wrap.appendChild(capIcon());
+      wrap.appendChild(icon || capIcon());
     } else {
       wrap.textContent = text;
     }
@@ -183,7 +192,7 @@
     if (!item.available) line.appendChild(el('span', 'stamp', 'Out'));
     if (settings.showPrices && item.price.trim()) {
       line.appendChild(el('span', 'leader'));
-      line.appendChild(renderPrice(item.price));
+      line.appendChild(renderPrice(item.price, settings.theme));
     }
     row.appendChild(line);
     if (settings.showDescriptions && item.description.trim()) {
@@ -219,16 +228,23 @@
 
   function render() {
     var settings = menu.settings;
+    var theme = settings.theme;
     wall.setAttribute('data-wall', settings.wall);
+    wall.setAttribute('data-theme', theme);
     wall.textContent = '';
+    TH.loadFonts(theme);
+    TH.backLayers(theme).forEach(function (layer) { wall.appendChild(layer); });
 
     var head = el('header', 'head');
     var center = el('div', 'head-center');
-    center.appendChild(renderName(menu.bar.name || ' '));
+    center.appendChild(renderName(menu.bar.name || ' ', theme));
     if (menu.bar.tagline.trim()) center.appendChild(el('p', 'tagline', menu.bar.tagline));
     var right = el('div', 'head-side right');
     if (menu.bar.neon.trim()) right.appendChild(renderNeon(menu.bar.neon.trim()));
-    head.appendChild(el('div', 'head-side'));
+    var left = el('div', 'head-side left');
+    var decoration = TH.corner(theme, seeded(hash(theme + menu.bar.name)));
+    if (decoration) left.appendChild(decoration);
+    head.appendChild(left);
     head.appendChild(center);
     head.appendChild(right);
     wall.appendChild(head);
@@ -346,6 +362,8 @@
     setSize(finalSize);
     layout(best.columns);
     wall.setAttribute('data-columns', best.columns);
+    var lights = wall.querySelector('.lights');
+    if (lights) TH.drawLights(lights, menu.settings.theme, lights.clientWidth, finalSize, seeded(hash('lights' + menu.settings.theme)));
   }
 
   var resizeTimer = null;
