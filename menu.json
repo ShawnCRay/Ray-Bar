@@ -2,9 +2,9 @@
   "version": 1,
   "bar": {
     "name": "Ray Bar",
-    "tagline": "Nuclear winter is coming. Stay warm.",
-    "neon": "NOEL",
-    "footer": "Caps only · No tabs · Peace on Earth, what's left of it"
+    "tagline": "Drinks for the end of the world",
+    "neon": "OPEN",
+    "footer": "Caps only · No tabs · Drink at your own risk"
   },
   "settings": {
     "theme": "wasteland",
@@ -16,137 +16,153 @@
   },
   "sections": [
     {
-      "id": "6q6rh28g",
-      "title": "Holiday Cocktails",
+      "id": "sample-cocktails",
+      "title": "Cocktails",
       "note": "",
       "style": "rust",
       "visible": true,
       "items": [
         {
-          "id": "b1c5vn8b",
-          "name": "Irradiated Eggnog",
-          "description": "Bourbon, rum, nutmeg. Glows a little, that's normal",
+          "id": "g9zmudcm",
+          "name": "Old Fashioned",
+          "description": "Pre-war recipe. Bourbon, sugar, bitters, orange peel",
           "price": "12",
           "available": true,
           "featured": true
         },
         {
-          "id": "2a1yi68p",
-          "name": "Hot Toddy",
-          "description": "Whiskey, honey, lemon. Cures what ails you, mostly",
-          "price": "10",
-          "available": true,
-          "featured": false
-        },
-        {
-          "id": "5l6glp67",
-          "name": "Nuclear Winter Mule",
-          "description": "Vodka, cranberry, ginger beer, lime",
-          "price": "10",
-          "available": true,
-          "featured": false
-        },
-        {
-          "id": "w205m72i",
-          "name": "Candy Cane Martini",
-          "description": "Vodka, white chocolate, crushed peppermint",
+          "id": "a4zcjcez",
+          "name": "Dirty Shirley",
+          "description": "NEW ACHIEVEMENT! You picked your drink based on a talking cat!",
           "price": "12",
           "available": true,
+          "featured": true
+        },
+        {
+          "id": "3vd3dwp6",
+          "name": "Margarita",
+          "description": "Tequila, fresh lime, orange liqueur, salted rim",
+          "price": "10",
+          "available": true,
           "featured": false
         },
         {
-          "id": "0updqhl3",
-          "name": "Spiked Cocoa",
-          "description": "Rationed. Ask again tomorrow",
-          "price": "8",
+          "id": "iqq5rj8s",
+          "name": "Whiskey Sour",
+          "description": "Rye, lemon, sugar, egg white",
+          "price": "11",
           "available": false,
           "featured": false
+        },
+        {
+          "id": "k9noiza5",
+          "name": "Gina and soda",
+          "description": "Your choice of lemon or lime",
+          "price": "10",
+          "available": true,
+          "featured": false
         }
       ]
     },
     {
-      "id": "63viofol",
-      "title": "Beer",
-      "note": "Ask what's cold. Everything's cold.",
-      "style": "wood",
+      "id": "sample-beer",
+      "title": "well liquor",
+      "note": "Probably won't make you blind",
+      "style": "chalk",
       "visible": true,
       "items": [
         {
-          "id": "hxpk39n8",
-          "name": "Winter Warmer",
-          "description": "Spiced ale, malty and strong",
-          "price": "7",
+          "id": "gilpj498",
+          "name": "Milam & Greene",
+          "description": "Mostly Whiskey",
+          "price": "",
           "available": true,
           "featured": false
         },
         {
-          "id": "zrspfr4e",
-          "name": "Snowmelt Lager",
-          "description": "Crisp. We think it's snow",
-          "price": "5",
+          "id": "847rp43z",
+          "name": "Hendrick's",
+          "description": "Gin, we think",
+          "price": "",
           "available": true,
           "featured": false
         },
         {
-          "id": "b8u5fx0h",
-          "name": "Stout",
-          "description": "Dark as the longest night",
-          "price": "6",
+          "id": "e0vxg07h",
+          "name": "Tito's",
+          "description": "It's Vodka",
+          "price": "",
           "available": true,
           "featured": false
         }
       ]
     },
     {
-      "id": "zvsmooto",
+      "id": "sample-wine",
       "title": "Wine",
       "note": "",
-      "style": "enamel",
+      "style": "diner",
       "visible": true,
       "items": [
         {
-          "id": "6yqcivde",
-          "name": "Mulled Wine",
-          "description": "Red, orange, clove. Warmed on the barrel fire",
+          "id": "x3n4lgmk",
+          "name": "Red",
+          "description": "",
           "price": "9",
           "available": true,
           "featured": false
         },
         {
-          "id": "6notgiaa",
-          "name": "Prosecco",
-          "description": "For the new year, if there is one",
-          "price": "10",
+          "id": "6ip7sqrb",
+          "name": "White",
+          "description": "",
+          "price": "8",
+          "available": true,
+          "featured": false
+        },
+        {
+          "id": "r1b6x4wz",
+          "name": "Pink",
+          "description": "",
+          "price": "7",
           "available": true,
           "featured": false
         }
       ]
     },
     {
-      "id": "jptchqmh",
+      "id": "sample-zero-proof",
       "title": "Zero Proof",
-      "note": "Zero rads, all cheer",
-      "style": "caution",
+      "note": "Zero rads, zero proof, zero fun",
+      "style": "enamel",
       "visible": true,
       "items": [
         {
-          "id": "brx9w3n9",
-          "name": "Hot Cocoa",
-          "description": "With marshmallows from a pre-war tin",
+          "id": "4vzxmdjs",
+          "name": "Pepsi",
+          "description": "Sugary Water",
+          "price": "3",
+          "available": true,
+          "featured": false
+        },
+        {
+          "id": "zqcyig5b",
+          "name": "Cherry Pepsi",
+          "description": "Sugary water with cherry",
           "price": "4",
           "available": true,
           "featured": false
         },
         {
-          "id": "hn6cfsut",
-          "name": "Spiced Cider",
-          "description": "Apple, cinnamon, warm",
+          "id": "ms7nrh3v",
+          "name": "Coke",
+          "description": "Better sugary water",
           "price": "4",
           "available": true,
           "featured": false
         },
         {
-          "id": "ziat14ld",
+          "id": "zssb2sft",
           "name": "Clean Water",
           "description": "Filtered. Probably.",
           "price": "1",
@@ -154,164 +170,181 @@
           "featured": false
         }
       ]
+    },
+    {
+      "id": "meiblb1k",
+      "title": "Chems",
+      "note": "You're really going to ask for this in the open?",
+      "style": "caution",
+      "visible": true,
+      "items": [
+        {
+          "id": "2j5s0g82",
+          "name": "Jet",
+          "description": "",
+          "price": "99",
+          "available": true,
+          "featured": false
+        },
+        {
+          "id": "zmb3d74w",
+          "name": "Psycho",
+          "description": "",
+          "price": "99",
+          "available": true,
+          "featured": false
+        },
+        {
+          "id": "yfonmu7g",
+          "name": "Daytripper",
+          "description": "",
+          "price": "99",
+          "available": true,
+          "featured": false
+        }
+      ]
     }
   ],
   "alt": {
-    "kind": "regular",
+    "kind": "holiday",
     "bar": {
-      "tagline": "Drinks for the end of the world",
-      "neon": "OPEN",
-      "footer": "Caps only · No tabs · Drink at your own risk"
+      "tagline": "Nuclear winter is coming. Stay warm.",
+      "neon": "NOEL",
+      "footer": "Caps only · No tabs · Peace on Earth, what's left of it"
     },
     "sections": [
       {
-        "id": "sample-cocktails",
-        "title": "Cocktails",
+        "id": "6q6rh28g",
+        "title": "Holiday Cocktails",
         "note": "",
         "style": "rust",
         "visible": true,
         "items": [
           {
-            "id": "g9zmudcm",
-            "name": "Old Fashioned",
-            "description": "Pre-war recipe. Bourbon, sugar, bitters, orange peel",
+            "id": "b1c5vn8b",
+            "name": "Irradiated Eggnog",
+            "description": "Bourbon, rum, nutmeg. Glows a little, that's normal",
             "price": "12",
             "available": true,
             "featured": true
           },
           {
-            "id": "a4zcjcez",
-            "name": "Dirty Shirley",
-            "description": "NEW ACHIEVEMENT! You picked your drink based on a talking cat!",
-            "price": "12",
-            "available": true,
-            "featured": true
-          },
-          {
-            "id": "3vd3dwp6",
-            "name": "Margarita",
-            "description": "Tequila, fresh lime, orange liqueur, salted rim",
+            "id": "2a1yi68p",
+            "name": "Hot Toddy",
+            "description": "Whiskey, honey, lemon. Cures what ails you, mostly",
             "price": "10",
             "available": true,
             "featured": false
           },
           {
-            "id": "iqq5rj8s",
-            "name": "Whiskey Sour",
-            "description": "Rye, lemon, sugar, egg white",
-            "price": "11",
+            "id": "5l6glp67",
+            "name": "Nuclear Winter Mule",
+            "description": "Vodka, cranberry, ginger beer, lime",
+            "price": "10",
+            "available": true,
+            "featured": false
+          },
+          {
+            "id": "w205m72i",
+            "name": "Candy Cane Martini",
+            "description": "Vodka, white chocolate, crushed peppermint",
+            "price": "12",
+            "available": true,
+            "featured": false
+          },
+          {
+            "id": "0updqhl3",
+            "name": "Spiked Cocoa",
+            "description": "Rationed. Ask again tomorrow",
+            "price": "8",
             "available": false,
             "featured": false
-          },
-          {
-            "id": "k9noiza5",
-            "name": "Gina and soda",
-            "description": "Your choice of lemon or lime",
-            "price": "10",
-            "available": true,
-            "featured": false
           }
         ]
       },
       {
-        "id": "sample-beer",
-        "title": "well liquor",
-        "note": "Probably won't make you blind",
-        "style": "chalk",
+        "id": "63viofol",
+        "title": "Beer",
+        "note": "Ask what's cold. Everything's cold.",
+        "style": "wood",
         "visible": true,
         "items": [
           {
-            "id": "gilpj498",
-            "name": "Milam & Greene",
-            "description": "Mostly Whiskey",
-            "price": "",
+            "id": "hxpk39n8",
+            "name": "Winter Warmer",
+            "description": "Spiced ale, malty and strong",
+            "price": "7",
             "available": true,
             "featured": false
           },
           {
-            "id": "847rp43z",
-            "name": "Hendrick's",
-            "description": "Gin, we think",
-            "price": "",
+            "id": "zrspfr4e",
+            "name": "Snowmelt Lager",
+            "description": "Crisp. We think it's snow",
+            "price": "5",
             "available": true,
             "featured": false
           },
           {
-            "id": "e0vxg07h",
-            "name": "Tito's",
-            "description": "It's Vodka",
-            "price": "",
+            "id": "b8u5fx0h",
+            "name": "Stout",
+            "description": "Dark as the longest night",
+            "price": "6",
             "available": true,
             "featured": false
           }
         ]
       },
       {
-        "id": "sample-wine",
+        "id": "zvsmooto",
         "title": "Wine",
         "note": "",
-        "style": "diner",
+        "style": "enamel",
         "visible": true,
         "items": [
           {
-            "id": "x3n4lgmk",
-            "name": "Red",
-            "description": "",
+            "id": "6yqcivde",
+            "name": "Mulled Wine",
+            "description": "Red, orange, clove. Warmed on the barrel fire",
             "price": "9",
             "available": true,
             "featured": false
           },
           {
-            "id": "6ip7sqrb",
-            "name": "White",
-            "description": "",
-            "price": "8",
-            "available": true,
-            "featured": false
-          },
-          {
-            "id": "r1b6x4wz",
-            "name": "Pink",
-            "description": "",
-            "price": "7",
+            "id": "6notgiaa",
+            "name": "Prosecco",
+            "description": "For the new year, if there is one",
+            "price": "10",
             "available": true,
             "featured": false
           }
         ]
       },
       {
-        "id": "sample-zero-proof",
+        "id": "jptchqmh",
         "title": "Zero Proof",
-        "note": "Zero rads, zero proof, zero fun",
-        "style": "enamel",
+        "note": "Zero rads, all cheer",
+        "style": "caution",
         "visible": true,
         "items": [
           {
-            "id": "4vzxmdjs",
-            "name": "Pepsi",
-            "description": "Sugary Water",
-            "price": "3",
-            "available": true,
-            "featured": false
-          },
-          {
-            "id": "zqcyig5b",
-            "name": "Cherry Pepsi",
-            "description": "Sugary water with cherry",
+            "id": "brx9w3n9",
+            "name": "Hot Cocoa",
+            "description": "With marshmallows from a pre-war tin",
             "price": "4",
             "available": true,
             "featured": false
           },
           {
-            "id": "ms7nrh3v",
-            "name": "Coke",
-            "description": "Better sugary water",
+            "id": "hn6cfsut",
+            "name": "Spiced Cider",
+            "description": "Apple, cinnamon, warm",
             "price": "4",
             "available": true,
             "featured": false
           },
           {
-            "id": "zssb2sft",
+            "id": "ziat14ld",
             "name": "Clean Water",
             "description": "Filtered. Probably.",
             "price": "1",
@@ -319,41 +352,8 @@
             "featured": false
           }
         ]
-      },
-      {
-        "id": "meiblb1k",
-        "title": "Chems",
-        "note": "You're really going to ask for this in the open?",
-        "style": "caution",
-        "visible": true,
-        "items": [
-          {
-            "id": "2j5s0g82",
-            "name": "Jet",
-            "description": "",
-            "price": "99",
-            "available": true,
-            "featured": false
-          },
-          {
-            "id": "zmb3d74w",
-            "name": "Psycho",
-            "description": "",
-            "price": "99",
-            "available": true,
-            "featured": false
-          },
-          {
-            "id": "yfonmu7g",
-            "name": "Daytripper",
-            "description": "",
-            "price": "99",
-            "available": true,
-            "featured": false
-          }
-        ]
       }
     ]
   },
-  "updatedAt": "2026-12-05T23:28:11.594Z"
+  "updatedAt": "2026-12-06T01:03:16.018Z"
 }
