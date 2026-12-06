@@ -188,7 +188,7 @@
       "items": [
         {
           "id": "2j5s0g82",
-          "name": "Jet",
+          "name": "Haze",
           "description": "",
           "price": "99",
           "available": true,
@@ -199,7 +199,7 @@
           "name": "Psycho",
           "description": "",
           "price": "99",
-          "available": true,
+          "available": false,
           "featured": false
         },
         {
@@ -363,5 +363,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-06T01:05:59.313Z"
+  "updatedAt": "2026-12-06T01:09:10.796Z"
 }
