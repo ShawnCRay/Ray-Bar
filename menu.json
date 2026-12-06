@@ -43,7 +43,7 @@
           "name": "Margarita",
           "description": "Tequila, fresh lime, orange liqueur, salted rim",
           "price": "10",
-          "available": true,
+          "available": false,
           "featured": false
         },
         {
@@ -355,5 +355,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-06T01:03:16.018Z"
+  "updatedAt": "2026-12-06T01:04:19.673Z"
 }
