@@ -162,6 +162,14 @@
           "featured": false
         },
         {
+          "id": "y4dujro8",
+          "name": "Shirley Temple",
+          "description": "Like a dirty Shirley, but if she showered",
+          "price": "4",
+          "available": true,
+          "featured": false
+        },
+        {
           "id": "zssb2sft",
           "name": "Clean Water",
           "description": "Filtered. Probably.",
@@ -355,5 +363,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-06T01:04:19.673Z"
+  "updatedAt": "2026-12-06T01:05:44.048Z"
 }
