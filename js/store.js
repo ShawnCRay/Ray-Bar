@@ -424,6 +424,22 @@
     return JSON.stringify(x) === JSON.stringify(y);
   }
 
+  /* The menu's content with ids and the save time left out, for comparing. */
+  function contentOf(menu) {
+    var x = normalize(menu);
+    x.updatedAt = '';
+    x.sections.forEach(function (sec) {
+      sec.id = '';
+      sec.items.forEach(function (it) { it.id = ''; });
+    });
+    return JSON.stringify(x);
+  }
+
+  /* True when a menu is just the untouched sample, so it isn't anyone's work. */
+  function isSampleMenu(menu) {
+    return !!menu && contentOf(menu) === contentOf(sampleMenu());
+  }
+
   function encodeBase64(text) {
     var bytes = new TextEncoder().encode(text);
     var binary = '';
@@ -501,6 +517,24 @@
     });
   }
 
+  /*
+   * Reads the menu on the sign for a device opening the editor. Tries
+   * GitHub's API first, then the plain file if the API can't be reached
+   * (for example when GitHub's hourly limit for devices without a key has
+   * run out). Resolves to { status: 'ok', sha, etag, menu } or
+   * { status: 'missing' }, and rejects only if neither route works.
+   */
+  function loadSignMenu(token) {
+    return fetchPublished({ token: token }).catch(function (apiError) {
+      return fetchPublishedRaw().then(function (menu) {
+        return { status: 'ok', sha: '', etag: '', menu: menu };
+      }, function (rawError) {
+        if (rawError && rawError.status === 404) return { status: 'missing' };
+        throw apiError;
+      });
+    });
+  }
+
   /* Makes the menu branch from the default branch, if it's missing. */
   function createBranch(token) {
     return fetch(repoUrl(), { headers: headers(token), cache: 'no-store' }).then(function (res) {
@@ -569,6 +603,8 @@
     swapAlt: swapAlt,
     normalize: normalize,
     sameMenu: sameMenu,
+    isSampleMenu: isSampleMenu,
+    loadSignMenu: loadSignMenu,
     storageAvailable: storageAvailable,
     readRaw: readRaw,
     load: load,

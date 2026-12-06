@@ -118,6 +118,7 @@ em {
 }
 .banner p { margin: 0 0 10px; }
 .banner[hidden] { display: none; }
+.is-loading .layout { opacity: .35; pointer-events: none; }
 
 /* ---------- Buttons ---------- */
 

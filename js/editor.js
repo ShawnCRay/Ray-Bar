@@ -9,8 +9,12 @@
   var RB = window.RayBar;
   var canSave = RB.storageAvailable();
   var published = RB.loadPublished(); // the last published menu this device has seen
-  var hadDraft = !!RB.load();
-  var menu = RB.load() || (published ? published.menu : RB.sampleMenu());
+  var draft = RB.load();
+  // A draft that's just the untouched sample (left by a first visit that couldn't reach the sign) isn't anyone's work.
+  var hadDraft = !!draft && !RB.isSampleMenu(draft);
+  var menu = hadDraft ? draft : (published ? published.menu : RB.sampleMenu());
+  // A device opening the editor for the first time waits for the menu on the sign instead of starting from the sample.
+  var loading = !hadDraft && !published && !!RB.CONFIG;
   var token = RB.getToken();
   var publishing = false;
   var checkedSign = false;
@@ -244,7 +248,7 @@
       var currentSha = current.status === 'ok' ? current.sha : undefined;
       var changedElsewhere = current.status === 'ok' &&
         !RB.sameMenu(current.menu, outgoing) &&
-        (!published || current.sha !== published.sha);
+        (!published || (published.sha ? current.sha !== published.sha : !RB.sameMenu(current.menu, published.menu)));
       if (changedElsewhere && !window.confirm('The sign was changed from another device since this one last checked. Replace it with the menu on this device?')) {
         return null;
       }
@@ -254,7 +258,7 @@
       published = { sha: result.sha, etag: '', menu: outgoing };
       RB.savePublished(published);
       syncBanner.hidden = true;
-      showToast('Published. The sign updates within about 30 seconds.');
+      showToast('Published. The sign updates within a minute or so.');
     }).catch(function (err) {
       var status = err && err.status;
       if (status === 401 || status === 403 || status === 404) {
@@ -271,34 +275,76 @@
 
   publishBtn.addEventListener('click', publish);
 
-  /* On opening, load the menu that's on the sign unless this device has unpublished edits. */
+  var loadBanner = document.getElementById('load-banner');
+  var layoutEl = document.querySelector('.layout');
+
+  /* Locks the editor while a first-time device waits for the sign's menu. state: 'loading', 'error' or null. */
+  function showLoad(state) {
+    loadBanner.hidden = !state;
+    document.getElementById('load-text').textContent = state === 'error'
+      ? 'Couldn\u2019t load the menu from the sign. Check the internet connection and try again.'
+      : 'Loading the menu from the sign\u2026';
+    document.getElementById('load-actions').hidden = state !== 'error';
+    document.body.classList.toggle('is-loading', !!state);
+    layoutEl.inert = !!state;
+    publishBtn.disabled = !!state || publishing;
+  }
+
+  function finishLoading() {
+    if (!loading) return;
+    loading = false;
+    if (canSave) RB.save(menu);
+    refreshPreview();
+    showLoad(null);
+  }
+
+  /*
+   * On opening, load the menu that's on the sign unless this device has
+   * unpublished edits. If GitHub's API can't be reached, it reads the plain
+   * file instead.
+   */
   function checkSign() {
     if (!RB.CONFIG) {
       checkedSign = true;
       updateStatus();
       return;
     }
-    RB.fetchPublished({ token: token }).then(function (result) {
+    if (loading) showLoad('loading');
+    RB.loadSignMenu(token).then(function (result) {
       checkedSign = true;
-      if (result.status !== 'ok') return;
-      var before = published;
-      published = { sha: result.sha, etag: '', menu: result.menu };
-      RB.savePublished(published);
-      if (RB.sameMenu(menu, result.menu)) return;
-      var untouched = !hadDraft || (before && RB.sameMenu(menu, before.menu));
-      if (untouched) {
-        menu = RB.normalize(result.menu);
-        if (canSave) RB.save(menu);
-        renderAll();
-        refreshPreview();
-      } else {
-        syncBanner.hidden = false;
-        window.scrollTo(0, 0);
+      if (result.status === 'ok') {
+        var before = published;
+        published = { sha: result.sha, etag: '', menu: result.menu };
+        RB.savePublished(published);
+        var untouched = loading || !hadDraft || (before && RB.sameMenu(menu, before.menu));
+        if (!RB.sameMenu(menu, result.menu)) {
+          if (untouched) {
+            menu = RB.normalize(result.menu);
+            if (canSave) RB.save(menu);
+            renderAll();
+            refreshPreview();
+          } else {
+            syncBanner.hidden = false;
+            window.scrollTo(0, 0);
+          }
+        }
       }
+      finishLoading(); // nothing published yet means starting from the sample
     }).catch(function () {
-      checkedSign = true; // offline: keep working on the draft
+      checkedSign = true;
+      if (loading) showLoad('error'); // a first visit that's offline: don't start from the sample by mistake
     }).then(updateStatus);
   }
+
+  document.getElementById('load-retry').addEventListener('click', function () {
+    showLoad('loading');
+    checkSign();
+  });
+
+  document.getElementById('load-sample').addEventListener('click', function () {
+    finishLoading();
+    updateStatus();
+  });
 
   document.getElementById('use-sign').addEventListener('click', function () {
     syncBanner.hidden = true;
@@ -729,7 +775,8 @@
 
   showConnection();
   renderAll();
-  if (canSave && !RB.readRaw()) RB.save(menu);
+  // Keep what's shown as this device's draft, so the preview matches (unless still waiting for the sign).
+  if (canSave && !loading && (!hadDraft || !RB.readRaw())) RB.save(menu);
   updateStatus();
   checkSign();
 })();

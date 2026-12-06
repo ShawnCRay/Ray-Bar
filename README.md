@@ -43,7 +43,9 @@ There is also a separate **booth sign** for the business, Ray Bar Boozy Extracts
    - Under **Permissions**, add **Contents** and set it to **Read and write**.
    - Tap **Generate token**, copy it, paste it into the editor, and tap **Connect**.
 3. Make your changes. They save on that device as a draft and show in the preview.
-4. Tap **Publish**. The sign checks for changes every 30 seconds and switches over on its own.
+4. Tap **Publish**. The sign checks for changes on its own and switches over within a minute or so.
+
+Opening the editor on a device for the first time loads whatever is on the sign. Edits you haven't published stay on the device you made them on, so publish before switching devices. If a device has unpublished edits and the sign has changed since, the editor asks which one to keep.
 
 You can also edit on the iPad itself: press and hold anywhere on the sign, then tap **Edit menu**. It needs its own key the first time, like any other device.
 
@@ -52,7 +54,8 @@ The key is stored only in that device's browser and can only change this repo. I
 ## How it works
 
 - The published menu is `menu.json` on the `menu` branch of this repo. Publishing commits a new version of it, so every published menu is kept in the history.
-- The sign reads that file through GitHub's API every 30 seconds. Checks where nothing changed don't count against GitHub's hourly limit. If GitHub is unreachable, the sign keeps showing the last menu it loaded.
+- The sign reads that file through GitHub's API: every 30 seconds if that device is connected with a key, every 80 seconds if not. GitHub allows 60 checks an hour for each internet connection without a key, shared by every keyless device in the house, so a keyless sign leaves room for the others. If GitHub is unreachable, the sign keeps showing the last menu it loaded.
+- The editor reads the same file when it opens. If GitHub's API can't be reached it reads the plain file instead, and a device opening the editor for the first time waits for the menu rather than starting from the sample.
 - The site itself is served from the `main` branch by GitHub Pages, so publishing a menu doesn't rebuild the site.
 - Where the menu lives is set in `js/config.js`. Change it there if the repo is renamed or moved.
 

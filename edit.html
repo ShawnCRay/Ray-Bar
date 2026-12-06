@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Permanent+Marker&display=swap">
-  <link rel="stylesheet" href="css/editor.css?v=20261205b">
+  <link rel="stylesheet" href="css/editor.css?v=20261206a">
 </head>
 <body>
   <header class="topbar">
@@ -43,6 +43,14 @@
     </div>
   </div>
 
+  <div id="load-banner" class="banner notice" role="status" hidden>
+    <p id="load-text">Loading the menu from the sign…</p>
+    <div class="button-row" id="load-actions" hidden>
+      <button type="button" class="btn primary" id="load-retry">Try again</button>
+      <button type="button" class="btn" id="load-sample">Start from the sample menu</button>
+    </div>
+  </div>
+
   <main class="layout">
     <section class="preview-panel" aria-label="Preview">
       <div class="panel-head">
@@ -53,7 +61,7 @@
         </div>
       </div>
       <div id="preview-stage" class="preview-stage">
-        <iframe id="preview-frame" src="index.html?preview=1&amp;v=20261205b" title="Live preview of the sign" tabindex="-1"></iframe>
+        <iframe id="preview-frame" src="index.html?preview=1&amp;v=20261206a" title="Live preview of the sign" tabindex="-1"></iframe>
       </div>
       <p class="hint">The preview shows your edits as you make them. Tap <strong>Publish</strong> to put them on the sign.</p>
     </section>
@@ -62,7 +70,7 @@
       <section class="card" id="publish-card" aria-labelledby="publish-heading">
         <h2 id="publish-heading">Publishing</h2>
         <div id="connected" hidden>
-          <p class="muted">This device can publish to the sign. Edits stay on this device until you tap <strong>Publish</strong>, then the sign updates within about 30 seconds.</p>
+          <p class="muted">This device can publish to the sign. Edits stay on this device until you tap <strong>Publish</strong>, then the sign updates within a minute or so. Opening the editor on a new device starts from what's on the sign.</p>
           <button type="button" class="btn danger-quiet" id="disconnect">Disconnect this device</button>
         </div>
         <div id="not-connected">
@@ -179,8 +187,8 @@
     <button type="button" id="toast-undo">Undo</button>
   </div>
 
-  <script src="js/config.js?v=20261205b"></script>
-  <script src="js/store.js?v=20261205b"></script>
-  <script src="js/editor.js?v=20261205b"></script>
+  <script src="js/config.js?v=20261206a"></script>
+  <script src="js/store.js?v=20261206a"></script>
+  <script src="js/editor.js?v=20261206a"></script>
 </body>
 </html>

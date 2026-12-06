@@ -386,7 +386,14 @@
 
   /* ---------- Pick up changes ---------- */
 
-  var POLL_MS = 30000; // how often the sign checks for a newly published menu
+  /*
+   * How often the sign checks for a newly published menu. GitHub allows 60
+   * checks an hour for each internet connection without a key, shared with
+   * every other device in the house, so a sign without a key checks less often.
+   */
+  function pollMs() {
+    return RB.getToken() ? 30000 : 80000;
+  }
   var SLOW_POLL_MS = 180000; // when nothing is published yet, or GitHub asks us to slow down
   var pollTimer = null;
 
@@ -418,13 +425,13 @@
         RB.savePublished(result);
         usingPublished = true;
         show(result.menu);
-        scheduleCheck(POLL_MS);
+        scheduleCheck(pollMs());
       } else if (result.status === 'unchanged') {
         if (cached && !usingPublished) {
           usingPublished = true;
           show(cached.menu);
         }
-        scheduleCheck(POLL_MS);
+        scheduleCheck(pollMs());
       } else {
         usingPublished = false;
         lastRaw = null;
@@ -440,7 +447,7 @@
         }).catch(function () { /* keep showing what we have */ });
         scheduleCheck(SLOW_POLL_MS);
       } else {
-        scheduleCheck(POLL_MS * 2); // probably offline; keep showing what we have
+        scheduleCheck(pollMs() * 2); // probably offline; keep showing what we have
       }
     });
   }
